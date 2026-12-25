@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --ink: #1c2128;
+  --muted: #5c6770;
+  --line: #d5dbe1;
+  --accent: #1f4e79;
+  --accent-soft: #e8eef4;
+  --warn: #8a5a00;
+  --bad: #8b2e2e;
+  --ok: #1f6b3a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.nav {
+  background: #1c2430;
+  color: #e8edf2;
+  padding: 16px 12px;
+}
+
+.nav h1 {
+  font-size: 15px;
+  margin: 0 0 4px;
+  font-weight: 650;
+}
+
+.nav .sub {
+  color: #9aa8b5;
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+
+.nav a {
+  display: block;
+  color: #d5dee6;
+  padding: 6px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.nav a:hover, .nav a.active {
+  background: #2b3848;
+  text-decoration: none;
+}
+
+.main {
+  padding: 20px 24px 40px;
+}
+
+.banner {
+  background: #fff6e0;
+  border: 1px solid #e2c98a;
+  color: #5c4308;
+  padding: 8px 10px;
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+.grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+
+.card h2, .card h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.muted { color: var(--muted); }
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+.warn { color: var(--warn); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+th { background: #f0f3f6; font-weight: 600; }
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.field input, .field select, .field textarea, textarea {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  background: #fff;
+  width: 100%;
+}
+
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; }
+
+.pill {
+  display: inline-block;
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  font-size: 11px;
+  background: #f7f8fa;
+}
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; }
+}

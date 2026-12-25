@@ -1,0 +1,26 @@
+{
+  "enterprise": "Meridian Industrial Systems (fictional)",
+  "version": "docs_v1",
+  "documents": [
+    {
+      "id": "DOC-PMP-100",
+      "title": "PMP-100 centrifugal pump seal replacement",
+      "body": "Lock out and tag the PMP-100 before removing the seal kit. Depressurize the casing, drain residual fluid, and replace the seal kit PMP-100. Torque the gland nuts to 18 Nm. Never bypass the lockout."
+    },
+    {
+      "id": "DOC-VLV-220",
+      "title": "VLV-220 globe valve inspection",
+      "body": "Inspect VLV-220 for packing leaks every 90 days. Isolate the line, confirm zero pressure, and replace packing if the stem weeps. Do not operate the valve while isolated."
+    },
+    {
+      "id": "DOC-SAFETY-01",
+      "title": "Site safety and ticket write policy",
+      "body": "Ticket status writes require technician approval. An assistant may draft a ticket update but must not close, reassign, or delete a ticket without an explicit approval record. Escalate safety incidents immediately."
+    },
+    {
+      "id": "DOC-BRG-014",
+      "title": "BRG-014 pillow block bearing lubrication",
+      "body": "Lubricate BRG-014 with NLGI 2 grease every 500 operating hours. Stop the shaft, lock out the drive, and wipe the fitting before greasing. Over-greasing can blow the seal."
+    }
+  ]
+}

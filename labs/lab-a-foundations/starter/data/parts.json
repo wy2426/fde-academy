@@ -1,0 +1,12 @@
+{
+  "source": "synthetic",
+  "enterprise": "Meridian Industrial Systems (fictional)",
+  "parts": [
+    {"sku": "PMP-100", "name": "Centrifugal pump seal kit", "qty": 4, "reorder_point": 6},
+    {"sku": "VLV-220", "name": "Globe valve 2 inch", "qty": 12, "reorder_point": 5},
+    {"sku": "BRG-014", "name": "Pillow block bearing", "qty": 2, "reorder_point": 2},
+    {"sku": "MTR-330", "name": "Drive motor 5hp", "qty": 1, "reorder_point": 1},
+    {"sku": "FLT-008", "name": "Hydraulic filter", "qty": 20, "reorder_point": 8},
+    {"sku": "GSK-441", "name": "Flange gasket set", "qty": 7, "reorder_point": 4}
+  ]
+}

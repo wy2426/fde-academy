@@ -1,0 +1,891 @@
+{
+  "version": "1.0.0",
+  "retrieved_at": "2026-12-25",
+  "project": "FDE Academy (independent educational project inspired by public OpenAI job descriptions; not an official OpenAI program)",
+  "status_legend": {
+    "specified": "Designed in this research artifact; not yet implemented.",
+    "implemented": "Built but not necessarily tested.",
+    "tested": "Built and verified by executed tests.",
+    "simulated": "Runs against mocks; not live services.",
+    "blocked": "Cannot proceed without credentials, approval, or dependency.",
+    "planned": "Scheduled for a later release."
+  },
+  "orchestration_note": "Produced by a sequential role-based workflow (JD Research Agent and Curriculum Architect roles). No independent parallel agents were launched for this artifact.",
+  "work_packages": [
+    {
+      "id": "WP-01",
+      "title": "Define the FDE Learning Pathway",
+      "owner_role": "Curriculum Architect",
+      "source_requirement_ids": [
+        "TCD-R1"
+      ],
+      "dependencies": [],
+      "deliverables": [
+        "COMPETENCY_FRAMEWORK.json",
+        "REQUIREMENTS_TRACEABILITY.csv",
+        "Diagnostic assessment",
+        "Pathway generator rules"
+      ],
+      "acceptance_criteria": [
+        "Every major FDE task maps to at least one competency",
+        "Every competency maps to measurable objectives and assessments",
+        "System identifies prerequisite gaps and adjusts the pathway",
+        "Demonstrated mastery allows skipping redundant instruction",
+        "No competency mastered solely by viewing content"
+      ],
+      "status": "implemented for MVP scope (labs A/C/G and platform); remaining tracks planned"
+    },
+    {
+      "id": "WP-02",
+      "title": "End-to-End Curriculum Ownership",
+      "owner_role": "Principal Orchestrator",
+      "source_requirement_ids": [
+        "TCD-R2"
+      ],
+      "dependencies": [
+        "WP-01"
+      ],
+      "deliverables": [
+        "Curriculum lifecycle",
+        "Backlog",
+        "Dependency graph",
+        "Release milestones",
+        "Technical review checklist",
+        "Risk register",
+        "ADRs",
+        "Version history",
+        "Feedback mechanism"
+      ],
+      "acceptance_criteria": [
+        "Every module has owner, prerequisites, version, review status, completion criteria",
+        "Releases reproducible and versioned",
+        "Pilot findings generate improvement tasks",
+        "Technical defects distinguished from instructional defects"
+      ],
+      "status": "implemented in platform MVP where noted; remaining depth planned"
+    },
+    {
+      "id": "WP-03",
+      "title": "Build Reliable Hands-On Technical Labs",
+      "owner_role": "Senior Applied AI Engineer; Lab Infrastructure Engineer",
+      "source_requirement_ids": [
+        "TCD-R3"
+      ],
+      "dependencies": [
+        "WP-01"
+      ],
+      "deliverables": [
+        "Lab tracks LAB-A..LAB-I",
+        "Universal lab specification per lab",
+        "One-command init/test where feasible"
+      ],
+      "acceptance_criteria": [
+        "Lab runs, not merely displays code",
+        "Instructions tested in actual environment",
+        "Labs resettable",
+        "Incorrect implementations fail meaningfully",
+        "Correct implementations pass",
+        "Reference solutions hidden during independent assessment",
+        "API-dependent tests labeled separately from offline tests",
+        "Unexecuted tests marked unverified"
+      ],
+      "status": "implemented for MVP scope (labs A/C/G and platform); remaining tracks planned"
+    },
+    {
+      "id": "WP-04",
+      "title": "Make Technical Learning Reusable",
+      "owner_role": "Technical Writer",
+      "source_requirement_ids": [
+        "TCD-R4"
+      ],
+      "dependencies": [
+        "WP-03"
+      ],
+      "deliverables": [
+        "Self-paced learner guide",
+        "Facilitator guide",
+        "Workshop agenda",
+        "Demonstration script",
+        "Troubleshooting guide",
+        "Misconceptions",
+        "Exercise solutions",
+        "Assessment rubric",
+        "Attribution and version info"
+      ],
+      "acceptance_criteria": [
+        "Another qualified facilitator can deliver without original author",
+        "Instructor-led and self-paced share competency objectives",
+        "Content updatable without rebuilding platform",
+        "Attribution and versions maintained"
+      ],
+      "status": "implemented for MVP scope (labs A/C/G and platform); remaining tracks planned"
+    },
+    {
+      "id": "WP-05",
+      "title": "Evidence-Based Curriculum Improvement",
+      "owner_role": "Learning Analytics Agent",
+      "source_requirement_ids": [
+        "TCD-R5"
+      ],
+      "dependencies": [
+        "WP-01",
+        "WP-02"
+      ],
+      "deliverables": [
+        "Event instrumentation",
+        "Failure classification A-F",
+        "Recommendation engine",
+        "Export"
+      ],
+      "acceptance_criteria": [
+        "Persistent exportable data",
+        "Metrics distinguish activity from capability",
+        "Dashboard exposes gaps and evidence",
+        "Curriculum changes linked to observed problems",
+        "Actual and simulated analytics separated"
+      ],
+      "status": "implemented in platform MVP where noted; remaining depth planned"
+    },
+    {
+      "id": "WP-06",
+      "title": "Translate Complex Technical Work Into Role-Based Learning",
+      "owner_role": "Curriculum Architect",
+      "source_requirement_ids": [
+        "TCD-Q1"
+      ],
+      "dependencies": [
+        "WP-01"
+      ],
+      "deliverables": [
+        "Mission-based module structure",
+        "Backward-designed objectives",
+        "Scaffolding progression"
+      ],
+      "acceptance_criteria": [
+        "Every major module has credible job-task context",
+        "Assessments test application, not recall",
+        "Learner explains technical decisions and business consequences"
+      ],
+      "status": "implemented for MVP scope (labs A/C/G and platform); remaining tracks planned"
+    },
+    {
+      "id": "WP-07",
+      "title": "Develop Real Technical Delivery Competence",
+      "owner_role": "Senior Applied AI Engineer",
+      "source_requirement_ids": [
+        "TCD-Q2"
+      ],
+      "dependencies": [
+        "WP-03",
+        "WP-06"
+      ],
+      "deliverables": [
+        "Meridian Industrial Systems capstone",
+        "ADRs",
+        "Tradeoff exercises"
+      ],
+      "acceptance_criteria": [
+        "Learner produces working software",
+        "Learner explains how it works",
+        "Learner modifies and debugs it",
+        "Learner justifies architecture and limitations",
+        "Final application evaluated against business and technical criteria"
+      ],
+      "status": "simulated (Meridian capstone simulator); full software capstone planned"
+    },
+    {
+      "id": "WP-08",
+      "title": "Technical Teaching, Writing and Live Troubleshooting",
+      "owner_role": "Technical Writer; Senior Applied AI Engineer",
+      "source_requirement_ids": [
+        "TCD-Q3"
+      ],
+      "dependencies": [
+        "WP-03"
+      ],
+      "deliverables": [
+        "AI technical tutor (live when authorized, otherwise labeled offline/unavailable)",
+        "Teach-back exercises",
+        "Recording-friendly walkthrough mode"
+      ],
+      "acceptance_criteria": [
+        "Learner teaches a concept with a working example",
+        "Learner explains code without reading generated documentation",
+        "Learner investigates unfamiliar failure",
+        "Technical writing accurate, reproducible, scoped"
+      ],
+      "status": "implemented in platform MVP where noted; remaining depth planned"
+    },
+    {
+      "id": "WP-09",
+      "title": "Continuous Technical Verification",
+      "owner_role": "QA Engineer",
+      "source_requirement_ids": [
+        "TCD-Q4"
+      ],
+      "dependencies": [
+        "WP-03"
+      ],
+      "deliverables": [
+        "Curriculum-as-code",
+        "Lockfiles",
+        "Config templates",
+        "Unit/integration/smoke tests",
+        "Doc validation",
+        "CI workflow",
+        "Retained test evidence"
+      ],
+      "acceptance_criteria": [
+        "Automated checks executable",
+        "Meaningful failures",
+        "Changes trigger verification",
+        "Results reproducible",
+        "Evidence retained",
+        "No green status for tests that did not run"
+      ],
+      "status": "implemented for MVP scope (labs A/C/G and platform); remaining tracks planned"
+    },
+    {
+      "id": "WP-10",
+      "title": "Cross-Functional Collaboration and Assessment Independence",
+      "owner_role": "Independent Reviewer; Assessment Designer",
+      "source_requirement_ids": [
+        "TCD-Q5"
+      ],
+      "dependencies": [
+        "WP-01"
+      ],
+      "deliverables": [
+        "ASSESSMENT_FRAMEWORK.md",
+        "Three assessment modes",
+        "Held-out tasks",
+        "Reviewer records"
+      ],
+      "acceptance_criteria": [
+        "Learning completion distinct from demonstrated competency",
+        "Rubrics defined before grading",
+        "Assistance conditions recorded",
+        "No automatic pass from AI-completed work",
+        "Integrity limitations disclosed"
+      ],
+      "status": "implemented for MVP scope (labs A/C/G and platform); remaining tracks planned"
+    },
+    {
+      "id": "WP-11",
+      "title": "Operating Under Ambiguity",
+      "owner_role": "Curriculum Architect; Customer Simulation Agent",
+      "source_requirement_ids": [
+        "TCD-Q6"
+      ],
+      "dependencies": [
+        "WP-06"
+      ],
+      "deliverables": [
+        "Dynamic scenarios",
+        "Requirement-change events",
+        "Judgment rubric"
+      ],
+      "acceptance_criteria": [
+        "Multiple defensible solutions",
+        "Decisions supported by explicit reasoning",
+        "Learner experiences requirement changes",
+        "Final assessment measures delivery judgment and technical execution"
+      ],
+      "status": "simulated (Meridian capstone simulator); full software capstone planned"
+    },
+    {
+      "id": "WP-12",
+      "title": "Simulate Forward-Deployed Customer Engineering",
+      "owner_role": "Customer Simulation Agent",
+      "source_requirement_ids": [
+        "TCD-A1"
+      ],
+      "dependencies": [
+        "WP-07",
+        "WP-11"
+      ],
+      "deliverables": [
+        "Stakeholder simulations (customer engineering, business operations, executive sponsor, security, product, end users)",
+        "Engagement lifecycle artifacts",
+        "Optional real-user validation templates"
+      ],
+      "acceptance_criteria": [
+        "Cannot succeed solely by building an impressive demo",
+        "Solution responds to identified user needs",
+        "Customer value and technical quality evaluated separately",
+        "Simulation evidence never presented as real client experience"
+      ],
+      "status": "simulated (Meridian capstone simulator); full software capstone planned"
+    },
+    {
+      "id": "WP-13",
+      "title": "Integrate Lab Infrastructure, AI Evals and Learning Analytics",
+      "owner_role": "Lab Infrastructure Engineer; AI Engineer; Learning Analytics Agent",
+      "source_requirement_ids": [
+        "TCD-A2"
+      ],
+      "dependencies": [
+        "WP-03",
+        "WP-05",
+        "WP-09"
+      ],
+      "deliverables": [
+        "Layer 1 AI system performance evaluation",
+        "Layer 2 human performance measurement",
+        "Shared experiment/assessment IDs",
+        "Visualizations"
+      ],
+      "acceptance_criteria": [
+        "AI performance cannot substitute for human performance",
+        "Runs and evidence traceable",
+        "Metrics have definitions and limitations",
+        "Results based on executed experiments and actual activity"
+      ],
+      "status": "implemented in platform MVP where noted; remaining depth planned"
+    },
+    {
+      "id": "WP-14",
+      "title": "Role-Based Credential and Multiple Delivery Formats",
+      "owner_role": "Assessment Designer",
+      "source_requirement_ids": [
+        "TCD-A3"
+      ],
+      "dependencies": [
+        "WP-10",
+        "WP-13"
+      ],
+      "deliverables": [
+        "L0-L5 mastery framework",
+        "Evidence thresholds",
+        "Delivery formats",
+        "Evidence-backed completion report",
+        "Project-issued learning record labeling"
+      ],
+      "acceptance_criteria": [
+        "Each mastery decision has supporting evidence",
+        "Learner can inspect why competency awarded or withheld",
+        "Reports distinguish verified and unverified capabilities",
+        "Multiple formats without changing competency standard"
+      ],
+      "status": "implemented in platform MVP where noted; remaining depth planned"
+    }
+  ],
+  "lab_tracks": [
+    {
+      "id": "LAB-A",
+      "title": "Software Engineering Foundations",
+      "competencies": [
+        "COMP-17",
+        "COMP-06"
+      ],
+      "prerequisites": [],
+      "estimated_hours": 6,
+      "execution_mode": "offline",
+      "scope": "Python, JavaScript/TypeScript, Git, CLI, HTTP, JSON, environment variables, dependency management, SQL, testing, debugging, basic system design. Diagnostic-driven; topics with demonstrated mastery are skipped.",
+      "universal_lab_spec_required": true,
+      "status": "implemented (MVP v0.1.0; verification recorded in reports/VERIFICATION_REPORT.md)"
+    },
+    {
+      "id": "LAB-B",
+      "title": "Codex Engineering Workflows",
+      "competencies": [
+        "COMP-18",
+        "COMP-11"
+      ],
+      "prerequisites": [
+        "LAB-A"
+      ],
+      "estimated_hours": 6,
+      "execution_mode": "offline by default; optional coding-agent use requires learner's own Codex/agent sign-in",
+      "scope": "Repository comprehension, task specification, AGENTS.md, agent-assisted development, Git workflows, code review, automated testing, verification of AI-generated changes; includes planted incorrect agent output.",
+      "universal_lab_spec_required": true,
+      "status": "planned"
+    },
+    {
+      "id": "LAB-C",
+      "title": "API Integration",
+      "competencies": [
+        "COMP-19",
+        "COMP-12"
+      ],
+      "prerequisites": [
+        "LAB-A"
+      ],
+      "estimated_hours": 6,
+      "execution_mode": "offline mock provider by default; live Responses API tests labeled and opt-in",
+      "scope": "Authentication, request/response handling, current SDKs, structured responses, streaming, async execution, rate limits, retries, timeouts, errors, token usage, caching, cost monitoring.",
+      "universal_lab_spec_required": true,
+      "status": "implemented (MVP v0.1.0; verification recorded in reports/VERIFICATION_REPORT.md)"
+    },
+    {
+      "id": "LAB-D",
+      "title": "Tools and MCP",
+      "competencies": [
+        "COMP-20"
+      ],
+      "prerequisites": [
+        "LAB-C"
+      ],
+      "estimated_hours": 6,
+      "execution_mode": "offline local MCP server (stdio/Streamable HTTP) and mock model; live optional",
+      "scope": "Function calling, tool schemas, application-side execution, MCP clients/servers, permission boundaries, input validation, error recovery; synthetic Meridian knowledge base and mock ticketing; approval required for writes.",
+      "universal_lab_spec_required": true,
+      "status": "planned"
+    },
+    {
+      "id": "LAB-E",
+      "title": "Agent Engineering and Reliability",
+      "competencies": [
+        "COMP-21"
+      ],
+      "prerequisites": [
+        "LAB-D"
+      ],
+      "estimated_hours": 8,
+      "execution_mode": "offline deterministic mocks; live optional",
+      "scope": "Task decomposition, orchestration, state, retries, stopping conditions, timeouts, idempotency, fallbacks, human escalation, observability; single vs multi-agent comparison; controlled fault injection.",
+      "universal_lab_spec_required": true,
+      "status": "planned"
+    },
+    {
+      "id": "LAB-F",
+      "title": "Context Engineering and Memory",
+      "competencies": [
+        "COMP-22"
+      ],
+      "prerequisites": [
+        "LAB-C"
+      ],
+      "estimated_hours": 6,
+      "execution_mode": "offline (local retrieval over synthetic docs); live optional",
+      "scope": "Instruction design, context construction, retrieval, grounding, conversation state, session persistence, context limits, memory lifecycle; compare strategies on correctness, cost, latency, privacy.",
+      "universal_lab_spec_required": true,
+      "status": "planned"
+    },
+    {
+      "id": "LAB-G",
+      "title": "AI Evaluation",
+      "competencies": [
+        "COMP-23",
+        "COMP-08"
+      ],
+      "prerequisites": [
+        "LAB-C"
+      ],
+      "estimated_hours": 8,
+      "execution_mode": "offline with recorded/mock outputs by default; live model runs and model graders opt-in",
+      "scope": "Task-specific evals, golden datasets, deterministic validators, human rubrics, model-based grading, regression tests, trace inspection, failure analysis; versioned datasets; baseline, controlled change, repeated evaluation. Do not use the shut-down OpenAI Evals API.",
+      "universal_lab_spec_required": true,
+      "status": "implemented (MVP v0.1.0; verification recorded in reports/VERIFICATION_REPORT.md)"
+    },
+    {
+      "id": "LAB-H",
+      "title": "Defensive Security Review",
+      "competencies": [
+        "COMP-24",
+        "COMP-15"
+      ],
+      "prerequisites": [
+        "LAB-D"
+      ],
+      "estimated_hours": 6,
+      "execution_mode": "offline isolated sandbox with synthetic data",
+      "scope": "Defensive threat modeling, prompt injection resistance, untrusted data, secrets, authn/authz, least privilege, tenant isolation, tool permissions, approval gates, logging, data minimization; identify and remediate vulnerabilities in provided training apps only.",
+      "universal_lab_spec_required": true,
+      "status": "planned"
+    },
+    {
+      "id": "LAB-I",
+      "title": "Responsible Deployment",
+      "competencies": [
+        "COMP-25",
+        "COMP-01",
+        "COMP-02"
+      ],
+      "prerequisites": [
+        "LAB-B",
+        "LAB-G",
+        "LAB-H"
+      ],
+      "estimated_hours": 8,
+      "execution_mode": "offline local deployment (containers optional); no paid infrastructure",
+      "scope": "Backend, frontend integration, persistence, configuration, containers, CI/CD, staging, monitoring, reliability, incident response, rollback, cost management, operational documentation.",
+      "universal_lab_spec_required": true,
+      "status": "planned"
+    }
+  ],
+  "universal_lab_specification": [
+    "Realistic customer or engineering scenario",
+    "Required prior competencies",
+    "Observable learning objectives",
+    "Estimated effort",
+    "Verified setup instructions",
+    "Starter code",
+    "Synthetic or authorized datasets",
+    "Guided practice",
+    "Independent challenge",
+    "Automated verification",
+    "Common errors and troubleshooting",
+    "Graduated hints",
+    "Separate reference solution",
+    "Security and cost considerations",
+    "Completion evidence",
+    "Transfer exercise with unfamiliar variation"
+  ],
+  "flagship_capstone": {
+    "id": "CAP-MERIDIAN",
+    "enterprise": "Meridian Industrial Systems",
+    "fictional": true,
+    "scenario": "Meridian Industrial Systems (fictional industrial equipment manufacturer) needs a secure AI-powered technical support and workflow assistant that retrieves relevant documentation, answers technical questions, identifies appropriate workflows, integrates with a mock ticketing system, and supports approved business actions.",
+    "data_policy": "Completely fictional enterprise; synthetic documentation, synthetic tickets, mock ticketing system; zero real employer or customer data.",
+    "stakeholders": [
+      {
+        "role": "Customer engineering",
+        "priority": "Integration fit, maintainability, API stability"
+      },
+      {
+        "role": "Business operations",
+        "priority": "Faster ticket resolution, measurable workflow impact"
+      },
+      {
+        "role": "Executive sponsor",
+        "priority": "Business value, timeline, cost"
+      },
+      {
+        "role": "Security",
+        "priority": "Data protection, least privilege, approval for write actions"
+      },
+      {
+        "role": "Product",
+        "priority": "Model behavior feedback, reusable patterns"
+      },
+      {
+        "role": "End users (support technicians)",
+        "priority": "Accurate, cited answers, low friction"
+      }
+    ],
+    "implementation_separation": [
+      "starter",
+      "exercise",
+      "reference (withheld until independent challenge is submitted)"
+    ],
+    "transfer_tasks": "Unfamiliar-domain variations (e.g., a fictional logistics provider's shipment-exception assistant) used for transfer assessment.",
+    "phases": [
+      {
+        "phase": 1,
+        "title": "Discovery and baseline",
+        "competencies": [
+          "COMP-03",
+          "COMP-04",
+          "COMP-10"
+        ],
+        "lab_tracks": [
+          "LAB-A"
+        ],
+        "learner_task": "Interview simulated stakeholders; define problem, baseline metrics, success criteria, scope, assumptions.",
+        "deliverables": "Discovery notes, problem definition, baseline, technical scope",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 2,
+        "title": "API integration",
+        "competencies": [
+          "COMP-19",
+          "COMP-12"
+        ],
+        "lab_tracks": [
+          "LAB-C"
+        ],
+        "learner_task": "Build backend integration with the Responses API (mock by default) with structured outputs, retries, timeouts, usage logging.",
+        "deliverables": "Working API integration, tests, usage log",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 3,
+        "title": "Retrieval and context design",
+        "competencies": [
+          "COMP-22"
+        ],
+        "lab_tracks": [
+          "LAB-F"
+        ],
+        "learner_task": "Ingest synthetic Meridian documentation; implement retrieval, grounding, citations; decide on memory.",
+        "deliverables": "Retrieval pipeline, context design ADR, retrieval eval",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 4,
+        "title": "Tool calling and integrations",
+        "competencies": [
+          "COMP-20"
+        ],
+        "lab_tracks": [
+          "LAB-D"
+        ],
+        "learner_task": "Add tools and a local MCP server for knowledge search and mock ticketing; approval gate for ticket writes.",
+        "deliverables": "Tool schemas, MCP server, approval log",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 5,
+        "title": "Agent orchestration and reliability",
+        "competencies": [
+          "COMP-21"
+        ],
+        "lab_tracks": [
+          "LAB-E"
+        ],
+        "learner_task": "Orchestrate workflow selection and actions with stopping conditions, retries, idempotency, escalation; diagnose injected faults.",
+        "deliverables": "Agent workflow, traces, fault diagnosis",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 6,
+        "title": "Evaluation harness",
+        "competencies": [
+          "COMP-23",
+          "COMP-08"
+        ],
+        "lab_tracks": [
+          "LAB-G"
+        ],
+        "learner_task": "Build versioned eval dataset and harness; baseline, controlled change, regression comparison; product feedback.",
+        "deliverables": "Eval harness, dataset, evaluation report, product feedback",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 7,
+        "title": "Security and permissions",
+        "competencies": [
+          "COMP-24",
+          "COMP-15",
+          "COMP-16"
+        ],
+        "lab_tracks": [
+          "LAB-H"
+        ],
+        "learner_task": "Threat-model the assistant; remediate injection, authorization, secret, and tenant issues; define approval policy.",
+        "deliverables": "Threat model, remediation diff, security tests",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 8,
+        "title": "Full-stack application",
+        "competencies": [
+          "COMP-02",
+          "COMP-11",
+          "COMP-06"
+        ],
+        "lab_tracks": [
+          "LAB-B"
+        ],
+        "learner_task": "Build frontend and backend with persistence; review code; debug defects.",
+        "deliverables": "Running full-stack app, PR reviews",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 9,
+        "title": "Deployment and monitoring",
+        "competencies": [
+          "COMP-25",
+          "COMP-01",
+          "COMP-13"
+        ],
+        "lab_tracks": [
+          "LAB-I"
+        ],
+        "learner_task": "Deploy to local staging-like environment; monitoring, incident drill, rollback, runbook.",
+        "deliverables": "Deployment record, monitoring output, runbook, rollback evidence",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      },
+      {
+        "phase": 10,
+        "title": "Adoption, documentation, and customer handoff",
+        "competencies": [
+          "COMP-03",
+          "COMP-07",
+          "COMP-09",
+          "COMP-14",
+          "COMP-05"
+        ],
+        "lab_tracks": [],
+        "learner_task": "Plan adoption, document system, extract reusable building blocks, hand off to simulated customer, report limitations.",
+        "deliverables": "Adoption plan, documentation, reusable component, handoff package, readiness review",
+        "status": "simulated in Customer Deployment Simulator; full implementation planned"
+      }
+    ]
+  },
+  "pathway_90_day": {
+    "default_duration_days": 90,
+    "weeks": [
+      {
+        "week": 1,
+        "theme": "Diagnostic and foundations",
+        "focus": "Baseline diagnostic across foundations and FDE competencies; LAB-A topics only where gaps exist.",
+        "milestone": "Diagnostic results, personalized pathway",
+        "competencies": [
+          "COMP-17"
+        ]
+      },
+      {
+        "week": 2,
+        "theme": "Software engineering foundations and debugging",
+        "focus": "LAB-A completion; debugging practice.",
+        "milestone": "LAB-A evidence",
+        "competencies": [
+          "COMP-17",
+          "COMP-06"
+        ]
+      },
+      {
+        "week": 3,
+        "theme": "Codex workflows and code quality",
+        "focus": "LAB-B; code review practice.",
+        "milestone": "Test-backed PR, review",
+        "competencies": [
+          "COMP-18",
+          "COMP-11"
+        ]
+      },
+      {
+        "week": 4,
+        "theme": "API integration and LLM behavior",
+        "focus": "LAB-C; capstone phase 2.",
+        "milestone": "API integration",
+        "competencies": [
+          "COMP-19",
+          "COMP-12"
+        ]
+      },
+      {
+        "week": 5,
+        "theme": "Discovery and scoping",
+        "focus": "Capstone phase 1 (can run in parallel with technical labs); stakeholder simulation.",
+        "milestone": "Discovery notes, scope",
+        "competencies": [
+          "COMP-03",
+          "COMP-04"
+        ]
+      },
+      {
+        "week": 6,
+        "theme": "Context engineering and retrieval",
+        "focus": "LAB-F; capstone phase 3.",
+        "milestone": "Retrieval pipeline",
+        "competencies": [
+          "COMP-22"
+        ]
+      },
+      {
+        "week": 7,
+        "theme": "Tools and MCP",
+        "focus": "LAB-D; capstone phase 4.",
+        "milestone": "Tool/MCP integration",
+        "competencies": [
+          "COMP-20"
+        ]
+      },
+      {
+        "week": 8,
+        "theme": "Agent reliability",
+        "focus": "LAB-E; capstone phase 5.",
+        "milestone": "Reliable agent, fault diagnosis",
+        "competencies": [
+          "COMP-21"
+        ]
+      },
+      {
+        "week": 9,
+        "theme": "AI evaluation and field feedback",
+        "focus": "LAB-G; capstone phase 6.",
+        "milestone": "Eval harness, report",
+        "competencies": [
+          "COMP-23",
+          "COMP-08"
+        ]
+      },
+      {
+        "week": 10,
+        "theme": "Defensive security and risk",
+        "focus": "LAB-H; capstone phase 7.",
+        "milestone": "Threat model, remediation",
+        "competencies": [
+          "COMP-24",
+          "COMP-15"
+        ]
+      },
+      {
+        "week": 11,
+        "theme": "Full-stack and deployment",
+        "focus": "LAB-I; capstone phases 8-9.",
+        "milestone": "Deployed app, runbook",
+        "competencies": [
+          "COMP-02",
+          "COMP-25"
+        ]
+      },
+      {
+        "week": 12,
+        "theme": "Ambiguity, tradeoffs, pressure, judgment",
+        "focus": "Dynamic scenarios; requirement change; incident drill; consequential decision.",
+        "milestone": "Decision records, judgment assessment",
+        "competencies": [
+          "COMP-05",
+          "COMP-09",
+          "COMP-10",
+          "COMP-13",
+          "COMP-16"
+        ]
+      },
+      {
+        "week": 13,
+        "theme": "Capstone handoff, transfer, retention, readiness report",
+        "focus": "Capstone phase 10; transfer task; retention reassessment; portfolio and readiness report.",
+        "milestone": "Handoff package, readiness report",
+        "competencies": [
+          "COMP-01",
+          "COMP-07",
+          "COMP-14"
+        ]
+      }
+    ],
+    "default_daily_study_time_minutes": {
+      "weekday": 60,
+      "weekend_day": 120,
+      "approx_weekly_hours": 9
+    },
+    "adjustable_study_time": {
+      "setting": "learner.daily_minutes (configurable per day)",
+      "rule": "Progression is mastery-based, not calendar-based. Estimated calendar duration = remaining estimated effort hours / weekly available hours. Weeks are guidance only.",
+      "examples": [
+        {
+          "daily_minutes": 30,
+          "approx_weekly_hours": 4.5,
+          "note": "Slower calendar pace; same mastery standard"
+        },
+        {
+          "daily_minutes": 60,
+          "approx_weekly_hours": 9,
+          "note": "Default"
+        },
+        {
+          "daily_minutes": 120,
+          "approx_weekly_hours": 16,
+          "note": "Faster calendar pace; same mastery standard"
+        }
+      ]
+    },
+    "estimated_total_effort_note": "Lab track estimates sum to about 60 hours; capstone, assessments, scenarios, and writing add effort. Estimates are planning assumptions, not measurements.",
+    "diagnostic_skip_and_acceleration_rules": [
+      "Diagnostic measures performance on practical tasks, not self-reported familiarity.",
+      "If diagnostic evidence shows >= L3 on a competency, its instructional module is marked 'skippable (mastery demonstrated)' and remains available for review.",
+      "Skipping requires evidence for the competency and all its prerequisites; otherwise prerequisite gaps are inserted first.",
+      "Skipped competencies are re-checked by a held-out independent assessment or transfer task before final mastery is recorded.",
+      "If a learner fails an independent assessment, the pathway routes to targeted remediation based on failure classification (A-F), then an equivalent but different reassessment.",
+      "Acceleration never lowers the evidence threshold; L3+ requires independent or defended AI-assisted performance.",
+      "Diagnostic retesting is allowed; all attempts are recorded."
+    ],
+    "mastery_levels_ref": "COMPETENCY_FRAMEWORK.json#levels"
+  },
+  "experience_caveat": "FDE-Q1 asks for 5+ years of engineering or technical deployment experience including customer-facing work. Completing this curriculum does not replace that experience; the readiness report lists demonstrated skills, remaining gaps, and experience requiring real customer engagements."
+}

@@ -1,0 +1,1289 @@
+{
+  "version": "1.0.0",
+  "retrieved_at": "2026-12-25",
+  "project": "FDE Academy (independent educational project; not an official OpenAI program)",
+  "sources": {
+    "fde_jd": "https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/",
+    "tcd_jd": "https://openai.com/careers/technical-curriculum-developer-san-francisco/",
+    "docs": "OPENAI_DOCS_VERIFIED.md"
+  },
+  "notes": [
+    "COMP-01..COMP-16 correspond one-to-one with Part B items 1..16.",
+    "COMP-17..COMP-25 are derived engineering competencies required to perform the Part B competencies.",
+    "Mastery requires performance evidence; viewing content never grants mastery.",
+    "FDE-Q1 (5+ years experience) cannot be satisfied by curriculum completion; report it in the readiness report."
+  ],
+  "levels": [
+    {
+      "id": "L0",
+      "name": "Not assessed",
+      "definition": "No performance evidence has been collected for this competency."
+    },
+    {
+      "id": "L1",
+      "name": "Conceptual awareness",
+      "definition": "Explains the concept and recognizes it in examples, but has not executed the task."
+    },
+    {
+      "id": "L2",
+      "name": "Guided execution",
+      "definition": "Completes the task with guidance, hints, templates, or AI assistance, and can describe what was done."
+    },
+    {
+      "id": "L3",
+      "name": "Independent execution",
+      "definition": "Completes a comparable task without hints or generated solutions; output passes verification."
+    },
+    {
+      "id": "L4",
+      "name": "Reliable delivery and technical explanation",
+      "definition": "Delivers reliably across variations, handles failures, and explains decisions, tradeoffs, and limitations to technical and non-technical audiences."
+    },
+    {
+      "id": "L5",
+      "name": "Reusable system ownership and enablement",
+      "definition": "Turns the practice into reusable tools, playbooks, or guidance and enables others to apply it; maintains it over time."
+    }
+  ],
+  "mastery_rules": {
+    "mastery_threshold": "L3 or higher on independent or professional AI-assisted assessment evidence",
+    "viewing_content_grants_mastery": false,
+    "skip_rule": "A learner may skip a module's instruction when diagnostic or independent assessment evidence shows >= L3 on that competency and its prerequisites.",
+    "prerequisite_gap_rule": "If a prerequisite is below L3, the pathway inserts that prerequisite before the dependent competency.",
+    "downgrade_rule": "Retention reassessment below threshold returns the competency to its evidenced level."
+  },
+  "competencies": [
+    {
+      "id": "COMP-17",
+      "domain": "Engineering Foundations",
+      "title": "Software engineering foundations",
+      "business_context": "Every FDE engagement depends on being able to read, run, change, and test code in unfamiliar repositories and environments.",
+      "representative_job_task": "Clone a customer-adjacent repository, set up its environment, run its tests, query its database, and make a small verified change.",
+      "prerequisites": [],
+      "knowledge_requirements": [
+        "Python and JavaScript/TypeScript syntax and modules",
+        "Git branching, commits, diffs, pull requests",
+        "Command line, environment variables, dependency management and lockfiles",
+        "HTTP methods, status codes, JSON",
+        "SQL basics",
+        "Unit testing and debugging workflow",
+        "Basic system design: client, server, database"
+      ],
+      "observable_skills": [
+        "Sets up a project from documented instructions",
+        "Uses Git to isolate and review changes",
+        "Writes and runs tests",
+        "Debugs a failing test using evidence",
+        "Explains request/response flow"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains Git, HTTP, JSON, env vars, and testing concepts.",
+        "L2": "Completes setup and small coding tasks following step-by-step instructions.",
+        "L3": "Independently sets up, modifies, tests, and debugs a small service in Python or TypeScript.",
+        "L4": "Diagnoses unfamiliar failures across stack layers and explains the fix and its tradeoffs.",
+        "L5": "Creates reusable setup scripts, templates, or debugging guides others can follow."
+      },
+      "common_failure_modes": [
+        "Committing secrets or .env files",
+        "Editing code without running tests",
+        "Confusing client and server errors",
+        "Unpinned dependencies causing non-reproducible setups"
+      ],
+      "assessment_methods": [
+        "Diagnostic practical tasks per foundation topic",
+        "Offline automated tests",
+        "Independent debugging challenge"
+      ],
+      "required_evidence": [
+        "Passing test report from clean environment",
+        "Git commit history",
+        "Short written debugging explanation"
+      ],
+      "source_requirement_ids": [
+        "FDE-Q3",
+        "FDE-R6"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-06",
+      "domain": "Engineering Delivery",
+      "title": "Direct code contribution and technical debugging",
+      "business_context": "FDEs contribute directly in the code when progress or clarity depends on it.",
+      "representative_job_task": "Reproduce a defect blocking a customer deployment, fix it in code, and prove the fix with tests.",
+      "prerequisites": [
+        "COMP-17"
+      ],
+      "knowledge_requirements": [
+        "Reading unfamiliar code",
+        "Reproduction and root-cause analysis",
+        "Logging and debuggers",
+        "Regression tests"
+      ],
+      "observable_skills": [
+        "Reproduces a bug reliably",
+        "Isolates root cause",
+        "Implements a minimal correct fix",
+        "Adds a regression test"
+      ],
+      "proficiency_levels": {
+        "L1": "Describes a debugging process and common defect categories.",
+        "L2": "Fixes a defect with hints or guided walkthrough.",
+        "L3": "Independently reproduces, diagnoses, fixes, and tests a defect in an unfamiliar codebase.",
+        "L4": "Handles multi-cause or intermittent defects and explains root cause and fix to engineers.",
+        "L5": "Builds reusable debugging tooling or runbooks and helps others debug."
+      },
+      "common_failure_modes": [
+        "Fixing symptoms instead of root cause",
+        "Accepting AI-generated fixes without verification",
+        "No regression test"
+      ],
+      "assessment_methods": [
+        "Independent debugging task with injected defect",
+        "Code review of fix"
+      ],
+      "required_evidence": [
+        "Failing-then-passing test output",
+        "Commit/PR diff",
+        "Root-cause write-up"
+      ],
+      "source_requirement_ids": [
+        "FDE-R6",
+        "FDE-Q3"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-18",
+      "domain": "Engineering Delivery",
+      "title": "AI-assisted engineering workflows (Codex) with verification",
+      "business_context": "FDEs increasingly use coding agents; the value depends on specifying tasks well and verifying agent output.",
+      "representative_job_task": "Use a coding agent to implement a scoped change in a repository, review the diff, catch an incorrect change, and deliver a test-backed pull request.",
+      "prerequisites": [
+        "COMP-17"
+      ],
+      "knowledge_requirements": [
+        "Repository comprehension",
+        "Task specification: goal, context, constraints, done-when",
+        "AGENTS.md project instructions",
+        "Codex CLI, permissions/sandbox modes, codex exec",
+        "Code review of AI-generated diffs"
+      ],
+      "observable_skills": [
+        "Writes precise task specs",
+        "Configures project instructions",
+        "Reviews agent diffs critically",
+        "Identifies incorrect or unsafe agent output",
+        "Produces test-backed PRs"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains how coding agents work and their failure modes.",
+        "L2": "Completes an agent-assisted change following a guided workflow.",
+        "L3": "Independently specifies, supervises, verifies, and corrects agent-assisted changes.",
+        "L4": "Detects subtle incorrect agent output across variations and explains verification strategy.",
+        "L5": "Creates reusable AGENTS.md templates, review checklists, or workflows for a team."
+      },
+      "common_failure_modes": [
+        "Vague task specifications",
+        "Merging agent output without running tests",
+        "Granting excessive sandbox permissions"
+      ],
+      "assessment_methods": [
+        "Agent-assisted lab with planted incorrect output",
+        "Independent code-review assessment without AI"
+      ],
+      "required_evidence": [
+        "Task specification",
+        "PR diff and review comments",
+        "Test results"
+      ],
+      "source_requirement_ids": [
+        "TCD-R3",
+        "FDE-R6"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-11",
+      "domain": "Engineering Delivery",
+      "title": "Production-oriented code quality and review",
+      "business_context": "FDEs write and review production-grade code across frontend and backend using Python, JavaScript, or comparable stacks.",
+      "representative_job_task": "Review a pull request for a customer-facing service and improve code quality, tests, and error handling before release.",
+      "prerequisites": [
+        "COMP-06"
+      ],
+      "knowledge_requirements": [
+        "Code readability and structure",
+        "Error handling",
+        "Test coverage and CI",
+        "Code review practice",
+        "Frontend/backend boundaries"
+      ],
+      "observable_skills": [
+        "Writes maintainable code",
+        "Reviews code for correctness, security, maintainability",
+        "Adds meaningful tests",
+        "Gives actionable review feedback"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains production-quality criteria.",
+        "L2": "Improves code quality using a checklist with guidance.",
+        "L3": "Independently writes and reviews production-quality frontend and backend code.",
+        "L4": "Reviews complex changes reliably and explains quality tradeoffs.",
+        "L5": "Establishes reusable review standards, linting, or CI checks adopted by others."
+      },
+      "common_failure_modes": [
+        "Style-only reviews missing logic bugs",
+        "Tests that assert implementation details",
+        "No error handling on external calls"
+      ],
+      "assessment_methods": [
+        "Code review exercise with seeded defects",
+        "Rubric-scored code submission"
+      ],
+      "required_evidence": [
+        "Review comments",
+        "Improved code diff",
+        "CI test report"
+      ],
+      "source_requirement_ids": [
+        "FDE-Q3"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-19",
+      "domain": "Applied AI Engineering",
+      "title": "API integration engineering",
+      "business_context": "Customer solutions integrate model APIs with existing applications reliably and within cost limits.",
+      "representative_job_task": "Integrate the Responses API into a backend service with authentication, structured outputs, streaming, retries, timeouts, and usage tracking.",
+      "prerequisites": [
+        "COMP-17"
+      ],
+      "knowledge_requirements": [
+        "API keys via environment variables",
+        "Responses API request/response model",
+        "Current SDKs (openai Python/Node)",
+        "Structured Outputs",
+        "Streaming events",
+        "Rate limits, retries with backoff, timeouts",
+        "Token usage and cost monitoring",
+        "Deprecated endpoints to avoid"
+      ],
+      "observable_skills": [
+        "Authenticates securely",
+        "Parses structured responses",
+        "Handles streaming",
+        "Implements retries/timeouts",
+        "Logs usage and estimates cost"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains API authentication, request/response flow, and error classes.",
+        "L2": "Integrates an API call following a tutorial against a mock or live endpoint.",
+        "L3": "Independently builds a robust integration with structured output, error handling, retries, and timeouts.",
+        "L4": "Handles rate limits, partial failures, and streaming edge cases; explains cost/latency tradeoffs.",
+        "L5": "Builds a reusable API client wrapper or integration pattern with documentation."
+      },
+      "common_failure_modes": [
+        "Hard-coded API keys",
+        "Using Assistants API or legacy Completions",
+        "No timeout or retry limits",
+        "Ignoring refusals or incomplete responses"
+      ],
+      "assessment_methods": [
+        "Offline mock-server integration tests",
+        "Optional labeled live smoke test",
+        "Independent integration challenge"
+      ],
+      "required_evidence": [
+        "Test report (offline vs live labeled)",
+        "Code",
+        "Usage/cost log"
+      ],
+      "source_requirement_ids": [
+        "TCD-R3",
+        "FDE-Q4"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-12",
+      "domain": "Applied AI Engineering",
+      "title": "LLM application development and model behavior",
+      "business_context": "FDEs build or deploy systems powered by LLMs and understand how model behaviour affects product experience.",
+      "representative_job_task": "Design an LLM feature for a customer workflow, choose model and prompting strategy, and explain how nondeterminism, refusals, and latency affect users.",
+      "prerequisites": [
+        "COMP-19"
+      ],
+      "knowledge_requirements": [
+        "Model selection and cost/latency tradeoffs",
+        "Instruction and prompt design",
+        "Structured outputs",
+        "Nondeterminism",
+        "Model limitations and failure modes",
+        "Responses API vs Agents SDK vs Agents API"
+      ],
+      "observable_skills": [
+        "Selects appropriate model for task and budget",
+        "Designs prompts/instructions",
+        "Anticipates model failure modes",
+        "Explains model behavior impact on UX"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains how LLMs generate output and common limitations.",
+        "L2": "Builds a simple LLM feature with guidance.",
+        "L3": "Independently builds an LLM-powered feature and explains its model-behavior risks.",
+        "L4": "Tunes behavior across variations, measures quality, and explains tradeoffs to stakeholders.",
+        "L5": "Creates reusable LLM application patterns and guidance for others."
+      },
+      "common_failure_modes": [
+        "Assuming deterministic outputs",
+        "Choosing expensive models without justification",
+        "No handling for refusals"
+      ],
+      "assessment_methods": [
+        "Design-and-build task",
+        "Technical explanation review"
+      ],
+      "required_evidence": [
+        "Working feature",
+        "Model choice rationale",
+        "Observed behavior notes"
+      ],
+      "source_requirement_ids": [
+        "FDE-Q4",
+        "FDE-C2"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-20",
+      "domain": "Applied AI Engineering",
+      "title": "Tool calling and MCP integration",
+      "business_context": "Enterprise assistants must act on business systems safely through well-defined tools.",
+      "representative_job_task": "Give an assistant tools to search a synthetic knowledge base and read/update a mock ticketing system, with schema validation and approval for writes.",
+      "prerequisites": [
+        "COMP-19"
+      ],
+      "knowledge_requirements": [
+        "Function calling loop",
+        "Tool schemas and strict validation",
+        "Application-side execution",
+        "MCP servers/clients, transports (stdio, Streamable HTTP)",
+        "Responses API mcp tool (server_url/tunnel_id)",
+        "Approval flows",
+        "Error recovery"
+      ],
+      "observable_skills": [
+        "Defines clear tool schemas",
+        "Validates tool inputs",
+        "Executes tools safely",
+        "Implements approval for consequential writes",
+        "Handles tool errors"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains function calling and MCP concepts.",
+        "L2": "Implements a tool call with guidance.",
+        "L3": "Independently builds an agent with validated tools and an MCP integration including write approvals.",
+        "L4": "Handles malformed calls, tool failures, and permission boundaries; explains design.",
+        "L5": "Publishes reusable tool/MCP server templates with security guidance."
+      },
+      "common_failure_modes": [
+        "Trusting model-generated arguments without validation",
+        "Allowing writes without approval",
+        "Using deprecated connector_id",
+        "Exposing too many tools"
+      ],
+      "assessment_methods": [
+        "Offline tool-loop tests",
+        "Approval-gate test",
+        "Independent integration challenge"
+      ],
+      "required_evidence": [
+        "Tool schemas",
+        "Test report",
+        "Approval log"
+      ],
+      "source_requirement_ids": [
+        "TCD-R3"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-22",
+      "domain": "Applied AI Engineering",
+      "title": "Context engineering, retrieval, and memory",
+      "business_context": "Answer quality depends on what context the model sees; memory introduces privacy and lifecycle risks.",
+      "representative_job_task": "Design retrieval and context construction for a documentation assistant and decide whether persistent memory is justified.",
+      "prerequisites": [
+        "COMP-12"
+      ],
+      "knowledge_requirements": [
+        "Instruction hierarchy",
+        "Context window limits",
+        "Chunking and retrieval",
+        "Grounding and citations",
+        "Conversation state (store, previous_response_id, Conversations)",
+        "Memory lifecycle and privacy"
+      ],
+      "observable_skills": [
+        "Constructs grounded context",
+        "Implements retrieval",
+        "Cites sources",
+        "Manages session state",
+        "Evaluates context strategies"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains context, retrieval, and memory concepts.",
+        "L2": "Implements basic retrieval with guidance.",
+        "L3": "Independently builds grounded retrieval with citations and session state.",
+        "L4": "Compares context strategies on correctness, cost, latency, and privacy and justifies a choice.",
+        "L5": "Creates reusable retrieval/context components and memory policies."
+      },
+      "common_failure_modes": [
+        "Stuffing entire corpus into context",
+        "Ungrounded answers without citations",
+        "Persisting sensitive data unnecessarily"
+      ],
+      "assessment_methods": [
+        "Retrieval quality checks",
+        "Strategy comparison report"
+      ],
+      "required_evidence": [
+        "Retrieval evaluation output",
+        "Context design ADR"
+      ],
+      "source_requirement_ids": [
+        "TCD-R3"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-21",
+      "domain": "Applied AI Engineering",
+      "title": "Agent engineering and reliability",
+      "business_context": "Agentic workflows must stop, retry, and escalate predictably in production.",
+      "representative_job_task": "Build an agent workflow that decomposes a support task, uses tools, handles failures with retries and timeouts, and escalates to a human.",
+      "prerequisites": [
+        "COMP-20",
+        "COMP-22"
+      ],
+      "knowledge_requirements": [
+        "Task decomposition",
+        "Orchestration patterns",
+        "State management",
+        "Retries, timeouts, stopping conditions",
+        "Idempotency",
+        "Fallbacks and human escalation",
+        "Observability/tracing",
+        "Single vs multi-agent tradeoffs"
+      ],
+      "observable_skills": [
+        "Designs agent loop with stopping conditions",
+        "Implements retries and idempotency",
+        "Adds escalation",
+        "Traces runs",
+        "Diagnoses injected faults"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains agent loop components and reliability risks.",
+        "L2": "Builds a simple agent with guidance.",
+        "L3": "Independently builds a reliable agent workflow with retries, timeouts, stopping, and escalation.",
+        "L4": "Diagnoses injected faults, compares single vs multi-agent designs with evidence, explains tradeoffs.",
+        "L5": "Creates reusable agent reliability patterns and runbooks."
+      },
+      "common_failure_modes": [
+        "Infinite loops or unbounded retries",
+        "Duplicate side effects",
+        "Multi-agent complexity without benefit",
+        "No tracing"
+      ],
+      "assessment_methods": [
+        "Fault-injection lab",
+        "Independent debugging of failing agent"
+      ],
+      "required_evidence": [
+        "Trace logs",
+        "Fault diagnosis report",
+        "Test results"
+      ],
+      "source_requirement_ids": [
+        "TCD-R3"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-23",
+      "domain": "Applied AI Engineering",
+      "title": "AI evaluation engineering",
+      "business_context": "Eval-driven feedback determines whether a deployment works and informs product and model improvements.",
+      "representative_job_task": "Build an evaluation harness with a versioned golden dataset, measure a baseline, make a controlled change, and report tradeoffs.",
+      "prerequisites": [
+        "COMP-12"
+      ],
+      "knowledge_requirements": [
+        "Task-specific eval design",
+        "Golden datasets",
+        "Deterministic validators",
+        "Human rubrics",
+        "Model-based grading and calibration",
+        "Regression testing",
+        "Trace inspection",
+        "Current tooling (Evals API shut down Nov 30, 2026; Promptfoo recommended by OpenAI)"
+      ],
+      "observable_skills": [
+        "Defines eval objectives and metrics",
+        "Builds versioned datasets",
+        "Implements graders",
+        "Runs baseline and comparisons",
+        "Analyzes failures"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains why evals are needed and types of evaluators.",
+        "L2": "Runs an existing eval harness with guidance.",
+        "L3": "Independently builds and runs an eval harness with baseline and regression comparison.",
+        "L4": "Calibrates graders against human labels, analyzes failures, documents tradeoffs.",
+        "L5": "Creates reusable eval frameworks and integrates them into CI for others."
+      },
+      "common_failure_modes": [
+        "Vibe-based evaluation",
+        "Uncalibrated model graders",
+        "Datasets not representative",
+        "Using shut-down Evals API"
+      ],
+      "assessment_methods": [
+        "Harness execution checks",
+        "Evaluation report review"
+      ],
+      "required_evidence": [
+        "Versioned dataset",
+        "Eval run results",
+        "Failure analysis"
+      ],
+      "source_requirement_ids": [
+        "TCD-R3",
+        "FDE-C2",
+        "FDE-R8"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-24",
+      "domain": "Security and Operations",
+      "title": "Defensive security review and permissions",
+      "business_context": "Enterprise deployments require least privilege, tenant isolation, secret hygiene, and resistance to prompt injection.",
+      "representative_job_task": "Threat-model a training application, identify vulnerabilities such as prompt injection or missing authorization, and remediate them.",
+      "prerequisites": [
+        "COMP-20"
+      ],
+      "knowledge_requirements": [
+        "Threat modeling",
+        "Prompt injection and untrusted data",
+        "Secret management",
+        "Authentication and authorization",
+        "Least privilege",
+        "Tenant isolation",
+        "Tool permissions and approval gates",
+        "Logging and data minimization"
+      ],
+      "observable_skills": [
+        "Builds a threat model",
+        "Identifies vulnerabilities in provided code",
+        "Remediates and verifies fixes",
+        "Applies least privilege"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains common LLM application security risks.",
+        "L2": "Finds and fixes vulnerabilities with guidance.",
+        "L3": "Independently threat-models and remediates vulnerabilities in a training application.",
+        "L4": "Verifies remediations, handles subtle cross-tenant or injection issues, explains residual risk.",
+        "L5": "Creates reusable security review checklists and secure templates."
+      },
+      "common_failure_modes": [
+        "Treating retrieved content as instructions",
+        "Secrets in logs",
+        "Missing authorization checks",
+        "Targeting real systems"
+      ],
+      "assessment_methods": [
+        "Defensive review lab on synthetic app",
+        "Remediation verification tests"
+      ],
+      "required_evidence": [
+        "Threat model",
+        "Remediation diff",
+        "Security test report"
+      ],
+      "source_requirement_ids": [
+        "TCD-R3",
+        "FDE-Q7"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-25",
+      "domain": "Security and Operations",
+      "title": "Responsible deployment and operations",
+      "business_context": "Moving from prototype to stable production requires deployment, monitoring, rollback, and operating procedures.",
+      "representative_job_task": "Deploy a full-stack assistant to a staging-like environment with configuration, monitoring, rollback plan, and operational documentation.",
+      "prerequisites": [
+        "COMP-11",
+        "COMP-24"
+      ],
+      "knowledge_requirements": [
+        "Backend services and frontend integration",
+        "Database persistence",
+        "Configuration management",
+        "Containers where appropriate",
+        "CI/CD",
+        "Monitoring",
+        "Incident response and rollback",
+        "Cost management",
+        "Operational documentation"
+      ],
+      "observable_skills": [
+        "Deploys reproducibly",
+        "Configures via environment",
+        "Adds health checks and monitoring",
+        "Executes rollback",
+        "Writes runbooks"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains deployment and operations concepts.",
+        "L2": "Deploys an app locally with guidance.",
+        "L3": "Independently deploys with configuration, monitoring, and documented procedures.",
+        "L4": "Handles incidents, performs rollback, and explains production-readiness gaps honestly.",
+        "L5": "Creates reusable deployment pipelines and operational playbooks."
+      },
+      "common_failure_modes": [
+        "Calling a local prototype production-ready",
+        "No rollback plan",
+        "Secrets in config files",
+        "No monitoring"
+      ],
+      "assessment_methods": [
+        "Deployment readiness review",
+        "Rollback drill"
+      ],
+      "required_evidence": [
+        "Deployment record",
+        "Monitoring output",
+        "Runbook"
+      ],
+      "source_requirement_ids": [
+        "TCD-R3",
+        "FDE-R1"
+      ],
+      "classification": "Derived engineering competency"
+    },
+    {
+      "id": "COMP-02",
+      "domain": "Engineering Delivery",
+      "title": "Full-stack engineering and customer value creation",
+      "business_context": "FDEs build full-stack systems that deliver customer value and sharpen how we learn.",
+      "representative_job_task": "Build a full-stack assistant (frontend, backend, persistence, AI integration) that addresses a measured customer workflow problem.",
+      "prerequisites": [
+        "COMP-11",
+        "COMP-12"
+      ],
+      "knowledge_requirements": [
+        "Frontend integration",
+        "Backend APIs",
+        "Persistence",
+        "AI integration",
+        "Linking features to user value"
+      ],
+      "observable_skills": [
+        "Implements frontend and backend",
+        "Persists data",
+        "Integrates AI",
+        "Connects features to user needs"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains full-stack architecture components.",
+        "L2": "Extends a full-stack starter with guidance.",
+        "L3": "Independently builds a working full-stack AI application tied to a user need.",
+        "L4": "Delivers reliably, modifies and debugs the system, and explains value to stakeholders.",
+        "L5": "Extracts reusable full-stack building blocks for future deployments."
+      },
+      "common_failure_modes": [
+        "Impressive demo disconnected from user needs",
+        "No persistence",
+        "Frontend exposing secrets"
+      ],
+      "assessment_methods": [
+        "Capstone full-stack milestone",
+        "Demo plus explanation"
+      ],
+      "required_evidence": [
+        "Running application",
+        "Code repository",
+        "Value mapping to requirements"
+      ],
+      "source_requirement_ids": [
+        "FDE-R2"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-01",
+      "domain": "Engineering Delivery",
+      "title": "End-to-end technical delivery from prototype to stable deployment",
+      "business_context": "FDEs own technical delivery across multiple deployments from first prototype to stable production.",
+      "representative_job_task": "Take a customer use case from prototype through evaluated, secured, deployed, and handed-off system.",
+      "prerequisites": [
+        "COMP-02",
+        "COMP-25",
+        "COMP-23",
+        "COMP-04"
+      ],
+      "knowledge_requirements": [
+        "Delivery lifecycle",
+        "Prototype vs production criteria",
+        "Evaluation and security gates",
+        "Handoff"
+      ],
+      "observable_skills": [
+        "Plans delivery stages",
+        "Moves prototype to stable deployment",
+        "Meets acceptance criteria",
+        "Hands off with documentation"
+      ],
+      "proficiency_levels": {
+        "L1": "Describes stages from prototype to production.",
+        "L2": "Completes delivery stages with guidance.",
+        "L3": "Independently delivers a simulated deployment from prototype to stable, documented handoff.",
+        "L4": "Manages multiple concurrent delivery threads reliably and explains delivery decisions.",
+        "L5": "Owns reusable delivery frameworks across engagements and enables others."
+      },
+      "common_failure_modes": [
+        "Stopping at prototype",
+        "Skipping evaluation or security gates",
+        "No handoff"
+      ],
+      "assessment_methods": [
+        "Capstone final review",
+        "Deployment readiness review"
+      ],
+      "required_evidence": [
+        "Working deployed system",
+        "Evaluation report",
+        "Handoff package"
+      ],
+      "source_requirement_ids": [
+        "FDE-R1",
+        "FDE-C1",
+        "FDE-Q1"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-03",
+      "domain": "Customer Delivery",
+      "title": "Customer discovery, collaboration, and adoption",
+      "business_context": "FDEs embed with customer teams, understand their needs, and guide adoption of what they build.",
+      "representative_job_task": "Interview simulated customer stakeholders, define the real problem and baseline, and plan adoption.",
+      "prerequisites": [],
+      "knowledge_requirements": [
+        "Discovery questioning",
+        "Stakeholder mapping",
+        "Baseline measurement",
+        "Adoption planning",
+        "Change management basics"
+      ],
+      "observable_skills": [
+        "Asks useful discovery questions",
+        "Separates stated requests from underlying needs",
+        "Defines baseline",
+        "Plans adoption"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains discovery and adoption concepts.",
+        "L2": "Conducts discovery using a template with guidance.",
+        "L3": "Independently conducts discovery with simulated stakeholders and produces problem definition and adoption plan.",
+        "L4": "Reconciles conflicting stakeholder needs and explains adoption risks.",
+        "L5": "Creates reusable discovery guides and adoption playbooks."
+      },
+      "common_failure_modes": [
+        "Jumping to solution",
+        "Ignoring end users",
+        "No baseline"
+      ],
+      "assessment_methods": [
+        "Simulated discovery session",
+        "Discovery notes review"
+      ],
+      "required_evidence": [
+        "Discovery notes",
+        "Problem definition",
+        "Adoption plan"
+      ],
+      "source_requirement_ids": [
+        "FDE-R3",
+        "FDE-C1",
+        "FDE-C2"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-04",
+      "domain": "Customer Delivery",
+      "title": "Technical scoping, sequencing, and blocker management",
+      "business_context": "FDEs scope work, sequence delivery, and remove blockers early.",
+      "representative_job_task": "Turn discovery findings into technical scope, acceptance criteria, sequenced plan, and blocker log.",
+      "prerequisites": [
+        "COMP-03"
+      ],
+      "knowledge_requirements": [
+        "Requirements and acceptance criteria",
+        "Dependency sequencing",
+        "Blocker identification and escalation",
+        "Out-of-scope definition"
+      ],
+      "observable_skills": [
+        "Writes testable acceptance criteria",
+        "Sequences work by dependency and risk",
+        "Identifies blockers early",
+        "Defines out of scope"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains scoping and sequencing concepts.",
+        "L2": "Produces a scope and plan from a template with guidance.",
+        "L3": "Independently scopes and sequences a delivery with acceptance criteria and blocker plan.",
+        "L4": "Re-scopes under changing constraints and explains sequencing rationale.",
+        "L5": "Creates reusable scoping templates and planning playbooks."
+      },
+      "common_failure_modes": [
+        "Vague acceptance criteria",
+        "Ignoring dependencies",
+        "Late blocker discovery"
+      ],
+      "assessment_methods": [
+        "Scoping exercise",
+        "Plan review rubric"
+      ],
+      "required_evidence": [
+        "Technical scope",
+        "Delivery plan",
+        "Blocker log"
+      ],
+      "source_requirement_ids": [
+        "FDE-R4",
+        "FDE-C1"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-05",
+      "domain": "Customer Delivery",
+      "title": "Tradeoffs between delivery speed, scope, and quality",
+      "business_context": "FDEs make trade-offs between scope, speed, and quality and adjust plans to protect delivery.",
+      "representative_job_task": "Respond to a mid-engagement scope change by proposing options and adjusting the plan.",
+      "prerequisites": [
+        "COMP-04"
+      ],
+      "knowledge_requirements": [
+        "Scope/speed/quality triangle",
+        "Cost, latency, accuracy tradeoffs",
+        "Reversible vs irreversible decisions"
+      ],
+      "observable_skills": [
+        "Identifies tradeoffs",
+        "Proposes options with consequences",
+        "Adjusts plans",
+        "Documents decisions"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains common delivery tradeoffs.",
+        "L2": "Analyzes a tradeoff with guidance.",
+        "L3": "Independently makes and documents tradeoff decisions that protect delivery.",
+        "L4": "Handles tradeoffs across cost, latency, accuracy, and timeline and explains them to stakeholders.",
+        "L5": "Creates reusable decision frameworks or ADR templates."
+      },
+      "common_failure_modes": [
+        "Over-engineering",
+        "Silent scope growth",
+        "Undocumented decisions"
+      ],
+      "assessment_methods": [
+        "Scenario decision task",
+        "ADR review"
+      ],
+      "required_evidence": [
+        "ADR",
+        "Revised delivery plan"
+      ],
+      "source_requirement_ids": [
+        "FDE-R5"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-07",
+      "domain": "Engineering Delivery",
+      "title": "Reusable tools, playbooks, and engineering patterns",
+      "business_context": "FDEs codify working patterns into tools, playbooks, or building blocks that others can use.",
+      "representative_job_task": "Extract a repeated integration pattern from the capstone into a documented, tested building block.",
+      "prerequisites": [
+        "COMP-11"
+      ],
+      "knowledge_requirements": [
+        "Abstraction and reuse",
+        "Documentation",
+        "Versioning",
+        "Testing reusable components"
+      ],
+      "observable_skills": [
+        "Identifies reusable patterns",
+        "Builds parameterized tools",
+        "Documents usage",
+        "Tests components"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains benefits of codifying patterns.",
+        "L2": "Adapts an existing template with guidance.",
+        "L3": "Independently creates a reusable, documented, tested building block.",
+        "L4": "Validates reuse in a different context and explains design choices.",
+        "L5": "Maintains a library of building blocks and enables others to adopt them."
+      },
+      "common_failure_modes": [
+        "Premature abstraction",
+        "Undocumented tools",
+        "Reuse without tests"
+      ],
+      "assessment_methods": [
+        "Transfer exercise applying the building block to a new domain"
+      ],
+      "required_evidence": [
+        "Reusable component",
+        "Docs",
+        "Tests"
+      ],
+      "source_requirement_ids": [
+        "FDE-R7"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-08",
+      "domain": "Customer Delivery",
+      "title": "Field feedback to Research and Product based on evidence",
+      "business_context": "FDEs share field feedback that helps Research and Product understand where models succeed and where they can improve.",
+      "representative_job_task": "Turn evaluation failures and customer observations into a structured product/model feedback report.",
+      "prerequisites": [
+        "COMP-23"
+      ],
+      "knowledge_requirements": [
+        "Evidence collection",
+        "Failure taxonomy",
+        "Reproducible examples",
+        "Feedback writing"
+      ],
+      "observable_skills": [
+        "Collects field evidence",
+        "Classifies failures",
+        "Writes actionable feedback",
+        "Separates anecdote from pattern"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains the purpose of field feedback.",
+        "L2": "Drafts feedback using a template with guidance.",
+        "L3": "Independently produces evidence-backed feedback with reproducible examples.",
+        "L4": "Prioritizes feedback by impact and explains implications to product stakeholders.",
+        "L5": "Creates reusable feedback pipelines linking evals to product insights."
+      },
+      "common_failure_modes": [
+        "Anecdotal claims",
+        "Missing reproduction steps",
+        "Blaming model without checking integration"
+      ],
+      "assessment_methods": [
+        "Feedback report review"
+      ],
+      "required_evidence": [
+        "Product feedback report",
+        "Linked eval evidence"
+      ],
+      "source_requirement_ids": [
+        "FDE-R8",
+        "FDE-C2"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-09",
+      "domain": "Customer Delivery",
+      "title": "Clear ownership, coordination, and follow-through",
+      "business_context": "FDEs keep teams moving through clarity and follow-through.",
+      "representative_job_task": "Coordinate simulated engineering, security, and operations stakeholders with clear owners, updates, and closed action items.",
+      "prerequisites": [
+        "COMP-03"
+      ],
+      "knowledge_requirements": [
+        "Ownership models (e.g., RACI)",
+        "Status communication",
+        "Action tracking"
+      ],
+      "observable_skills": [
+        "Clarifies ownership",
+        "Publishes clear status",
+        "Follows through on actions",
+        "Escalates appropriately"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains ownership and coordination practices.",
+        "L2": "Maintains an action log with guidance.",
+        "L3": "Independently coordinates a simulated engagement with clear ownership and follow-through.",
+        "L4": "Keeps multiple stakeholders aligned through changes and explains coordination decisions.",
+        "L5": "Creates reusable coordination cadences and templates."
+      },
+      "common_failure_modes": [
+        "Unowned action items",
+        "Status updates without decisions",
+        "Dropped follow-ups"
+      ],
+      "assessment_methods": [
+        "Engagement log review"
+      ],
+      "required_evidence": [
+        "Action log",
+        "Status updates"
+      ],
+      "source_requirement_ids": [
+        "FDE-R9"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-10",
+      "domain": "Judgment and Communication",
+      "title": "Delivery in ambiguous technical environments",
+      "business_context": "FDEs scope and deliver complex systems in fast-moving or ambiguous environments.",
+      "representative_job_task": "Start a delivery with incomplete requirements, state assumptions, and adapt as new information arrives.",
+      "prerequisites": [
+        "COMP-04"
+      ],
+      "knowledge_requirements": [
+        "Assumption management",
+        "Reversible decisions",
+        "Incremental delivery",
+        "Handling changing priorities"
+      ],
+      "observable_skills": [
+        "Identifies unknowns",
+        "States assumptions",
+        "Makes reversible decisions",
+        "Adapts plans on new evidence"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains strategies for ambiguity.",
+        "L2": "Works through an ambiguous scenario with guidance.",
+        "L3": "Independently delivers in an ambiguous scenario with documented assumptions.",
+        "L4": "Adapts effectively to requirement changes and explains consequences.",
+        "L5": "Creates reusable ambiguity-handling playbooks."
+      },
+      "common_failure_modes": [
+        "Analysis paralysis",
+        "Hidden assumptions",
+        "Over-complex solutions"
+      ],
+      "assessment_methods": [
+        "Dynamic scenario with requirement change"
+      ],
+      "required_evidence": [
+        "Assumption log",
+        "Decision record",
+        "Revised plan"
+      ],
+      "source_requirement_ids": [
+        "FDE-Q2"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-14",
+      "domain": "Judgment and Communication",
+      "title": "Technical and stakeholder communication",
+      "business_context": "FDEs communicate clearly with engineers, product teams, and customer stakeholders.",
+      "representative_job_task": "Present architecture and results to simulated executives and engineers, tailoring depth to each audience.",
+      "prerequisites": [],
+      "knowledge_requirements": [
+        "Audience-tailored explanation",
+        "Technical writing",
+        "Architecture presentation",
+        "Communicating limitations"
+      ],
+      "observable_skills": [
+        "Explains technical decisions in English",
+        "Tailors to audience",
+        "Writes clear documentation",
+        "Communicates limitations"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains principles of clear technical communication.",
+        "L2": "Produces explanations using templates with guidance.",
+        "L3": "Independently explains a system and decisions clearly to technical and non-technical audiences.",
+        "L4": "Handles challenging questions and explains tradeoffs and limitations reliably.",
+        "L5": "Creates reusable communication templates and coaches others."
+      },
+      "common_failure_modes": [
+        "Reading generated docs instead of explaining",
+        "Jargon for executives",
+        "Hiding limitations"
+      ],
+      "assessment_methods": [
+        "Teach-back",
+        "Recorded walkthrough",
+        "Written documentation review"
+      ],
+      "required_evidence": [
+        "Walkthrough recording or transcript",
+        "Architecture presentation",
+        "Documentation"
+      ],
+      "source_requirement_ids": [
+        "FDE-Q6"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-15",
+      "domain": "Judgment and Communication",
+      "title": "Risk identification and adaptation",
+      "business_context": "FDEs spot risks early and adjust without slowing down.",
+      "representative_job_task": "Identify security, data, delivery, and adoption risks in a deployment plan and adapt mitigations.",
+      "prerequisites": [
+        "COMP-04"
+      ],
+      "knowledge_requirements": [
+        "Risk categories",
+        "Likelihood/impact",
+        "Mitigation and contingency",
+        "Risk communication"
+      ],
+      "observable_skills": [
+        "Identifies risks early",
+        "Prioritizes risks",
+        "Adapts plans",
+        "Communicates risks"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains common deployment risks.",
+        "L2": "Completes a risk register with guidance.",
+        "L3": "Independently identifies and mitigates risks in a delivery scenario.",
+        "L4": "Adapts to emerging risks without derailing delivery and explains choices.",
+        "L5": "Creates reusable risk checklists and review practices."
+      },
+      "common_failure_modes": [
+        "Late risk discovery",
+        "Mitigations that stall delivery",
+        "Ignoring security risks"
+      ],
+      "assessment_methods": [
+        "Risk review exercise"
+      ],
+      "required_evidence": [
+        "Risk register",
+        "Mitigation decisions"
+      ],
+      "source_requirement_ids": [
+        "FDE-Q7"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-13",
+      "domain": "Judgment and Communication",
+      "title": "Decision-making under pressure",
+      "business_context": "FDEs simplify complexity and make fast, sound decisions under pressure.",
+      "representative_job_task": "Respond to a simulated production incident or urgent customer escalation with a timely, sound decision.",
+      "prerequisites": [
+        "COMP-10",
+        "COMP-06"
+      ],
+      "knowledge_requirements": [
+        "Incident triage",
+        "Simplification",
+        "Time-boxed decisions",
+        "Communication during incidents"
+      ],
+      "observable_skills": [
+        "Triages quickly",
+        "Simplifies the problem",
+        "Decides within time box",
+        "Communicates status"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains triage and decision principles.",
+        "L2": "Handles a time-boxed scenario with guidance.",
+        "L3": "Independently makes sound, timely decisions in a pressure scenario.",
+        "L4": "Maintains quality decisions across varied incidents and explains reasoning afterward.",
+        "L5": "Creates reusable incident decision playbooks."
+      },
+      "common_failure_modes": [
+        "Overcomplicating",
+        "Freezing",
+        "Undocumented emergency changes"
+      ],
+      "assessment_methods": [
+        "Time-boxed incident simulation"
+      ],
+      "required_evidence": [
+        "Incident timeline",
+        "Decision log"
+      ],
+      "source_requirement_ids": [
+        "FDE-Q5"
+      ],
+      "classification": "Direct job requirement"
+    },
+    {
+      "id": "COMP-16",
+      "domain": "Judgment and Communication",
+      "title": "Professional judgment during consequential decisions",
+      "business_context": "FDEs model calm and judgment when the stakes are high.",
+      "representative_job_task": "Decide whether to enable an automated write action in a customer workflow, weighing safety, customer impact, and reversibility.",
+      "prerequisites": [
+        "COMP-15",
+        "COMP-24",
+        "COMP-14"
+      ],
+      "knowledge_requirements": [
+        "Consequential decision framing",
+        "Safety and responsibility",
+        "Escalation",
+        "Stakeholder impact"
+      ],
+      "observable_skills": [
+        "Frames stakes",
+        "Weighs options",
+        "Escalates consequential risks",
+        "Remains clear and calm"
+      ],
+      "proficiency_levels": {
+        "L1": "Explains what makes a decision consequential.",
+        "L2": "Analyzes a consequential decision with guidance.",
+        "L3": "Independently makes and justifies a consequential decision with appropriate safeguards.",
+        "L4": "Handles conflicting pressures calmly and explains judgment to stakeholders.",
+        "L5": "Creates reusable decision and escalation guidelines."
+      },
+      "common_failure_modes": [
+        "Automating irreversible actions without approval",
+        "Ignoring stakeholder impact",
+        "Overconfidence"
+      ],
+      "assessment_methods": [
+        "Capstone judgment scenario",
+        "Oral defense"
+      ],
+      "required_evidence": [
+        "Decision record",
+        "Escalation notes"
+      ],
+      "source_requirement_ids": [
+        "FDE-Q8"
+      ],
+      "classification": "Direct job requirement"
+    }
+  ]
+}

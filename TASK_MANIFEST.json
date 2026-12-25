@@ -1,0 +1,16 @@
+{
+  "project": "FDE Academy",
+  "version": "0.1.0",
+  "date": "2026-12-25",
+  "disclaimer": "Independent educational project; not an official OpenAI program.",
+  "tasks": [
+    {"id": "T-01", "title": "Copy verified specs", "status": "done"},
+    {"id": "T-02", "title": "Implement web application 12 views", "status": "done"},
+    {"id": "T-03", "title": "Implement LAB-A", "status": "done"},
+    {"id": "T-04", "title": "Implement LAB-C", "status": "done"},
+    {"id": "T-05", "title": "Implement LAB-G and eval harness", "status": "done"},
+    {"id": "T-06", "title": "Mark LAB-B/D/E/F/H/I planned", "status": "done"},
+    {"id": "T-07", "title": "Facilitator and learner guides", "status": "done"},
+    {"id": "T-08", "title": "Verification report", "status": "done"}
+  ]
+}

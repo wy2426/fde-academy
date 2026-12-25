@@ -1,0 +1,69 @@
+{
+  "schema": "fde-academy.lab-report.v1",
+  "lab_id": "LAB-A",
+  "track": "lab-a-foundations",
+  "generated_at": "2026-12-25T20:50:48.889681+00:00",
+  "execution_mode": "offline",
+  "simulated": false,
+  "source": "local unittest run",
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 13,
+  "success": true,
+  "cases": [
+    {
+      "name": "test_foundations.CatalogTests.test_loads_synthetic_parts",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.CatalogTests.test_rejects_missing_sku",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.ConfigTests.test_db_path_default_when_unset",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.ConfigTests.test_db_path_reads_environment",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.HttpTests.test_client_and_server_errors_are_not_success",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.HttpTests.test_success_class_includes_created_and_no_content",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.PaginationTests.test_page_includes_last_item_of_page",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.PaginationTests.test_page_one_is_first_page",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.PaginationTests.test_rejects_non_positive_page_size",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.StockTests.test_no_restock_when_qty_above_reorder_point",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.StockTests.test_restock_when_qty_below_reorder_point",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.StockTests.test_restock_when_qty_equals_reorder_point",
+      "status": "passed"
+    },
+    {
+      "name": "test_foundations.StoreTests.test_find_by_sku_uses_sku_not_name",
+      "status": "passed"
+    }
+  ]
+}
