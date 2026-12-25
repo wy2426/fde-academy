@@ -14,7 +14,7 @@
 ## Data
 
 - Meridian Industrial Systems data is synthetic and fictional.
-- Learner records are keyed by the signed-in viewer on the published private app.
+- Learner records are keyed by the signed-in viewer when the host provides one. On a public published app, each browser gets a signed anonymous learner cookie so visitors cannot read another visitor's records by guessing an id.
 
 ## Application controls
 
