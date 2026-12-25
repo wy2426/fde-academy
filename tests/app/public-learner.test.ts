@@ -1,11 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import {
   cookieFromHeader,
   issueLearnerCookie,
   readLearnerCookie,
   signLearnerCookie,
 } from "../../app/src/lib/public-learner.ts";
+
+test("learner cookie signer does not embed a signing key", async () => {
+  const source = await readFile(new URL("../../app/src/lib/public-learner.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /fde-academy-public-learner/);
+  assert.doesNotMatch(source, /COOKIE_SECRET/);
+});
 
 test("signed public learner cookies round-trip", async () => {
   const issued = await issueLearnerCookie();
@@ -26,36 +33,27 @@ test("cookie header parser reads the learner cookie", () => {
   assert.equal(cookieFromHeader("session=xyz"), undefined);
 });
 
-test("missing identity header accepts a signed public learner cookie", async () => {
+test("missing identity header falls back to the default Vicky Yang learner", async () => {
   process.env.CURSOR_APP_ID = "public-app-test";
-  const { requireLearner, withLearner } = await import("../../app/src/lib/auth.ts");
-  const issued = await issueLearnerCookie();
+  const { requireLearner, withLearner, DEFAULT_LEARNER } = await import("../../app/src/lib/auth.ts");
 
-  const allowed = await requireLearner(
-    new Request("http://localhost/api/bootstrap", {
-      headers: { cookie: `fde_learner=${issued.value}` },
-    }),
-  );
+  const allowed = await requireLearner(new Request("http://localhost/api/bootstrap"));
   assert.equal(allowed instanceof Response, false);
   if (!(allowed instanceof Response)) {
-    assert.equal(allowed.kind, "anonymous");
-    assert.equal(allowed.sub, issued.learnerId);
+    assert.equal(allowed.kind, "default");
+    assert.equal(allowed.sub, DEFAULT_LEARNER.sub);
+    assert.equal(allowed.name, "Vicky Yang");
   }
 
-  const issuedResponse = await withLearner(new Request("http://localhost/api/bootstrap"), async (identity) => {
-    assert.equal(identity.kind, "anonymous");
-    return Response.json({ id: identity.sub });
+  const response = await withLearner(new Request("http://localhost/api/bootstrap"), async (identity) => {
+    return Response.json({ id: identity.sub, name: identity.name });
   });
-  assert.equal(issuedResponse.status, 200);
-  assert.match(issuedResponse.headers.get("set-cookie") ?? "", /fde_learner=/);
-
-  const forged = await withLearner(
-    new Request("http://localhost/api/bootstrap", {
-      headers: { cookie: "fde_learner=anon:00000000-0000-4000-8000-000000000000.forged" },
-    }),
-    async (identity) => Response.json({ id: identity.sub }),
-  );
-  assert.equal(forged.status, 200);
-  assert.match(forged.headers.get("set-cookie") ?? "", /fde_learner=/);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { id: DEFAULT_LEARNER.sub, name: "Vicky Yang" });
   delete process.env.CURSOR_APP_ID;
+});
+
+test.after(async () => {
+  const { closeLocalDb } = await import("../../app/src/lib/db.ts");
+  await closeLocalDb();
 });

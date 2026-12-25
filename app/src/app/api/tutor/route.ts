@@ -5,6 +5,7 @@ import { liveTutor, tutorModeFromEnv, type TutorMode } from "@/lib/tutor";
 import { sql } from "@/lib/db";
 import { newId } from "@/lib/ids";
 import { allowTutorTurn } from "@/lib/rate-limit";
+import { requireBound } from "@/lib/limits";
 
 export const dynamic = "force-dynamic";
 
@@ -28,19 +29,33 @@ export async function POST(request: Request) {
     const message = String(body.message ?? "").trim();
     if (!message) return badRequest("message required");
     if (message.length > 4000) return badRequest("message too long");
-    if (!allowTutorTurn(id)) {
+    if (!(await allowTutorTurn(id, request))) {
       return json({ error: "Tutor rate limit reached. Wait and try again." }, 429);
     }
 
     let threadId = body.thread_id;
-    if (!threadId) {
+    if (threadId) {
+      requireBound(threadId, 80, "thread_id");
+      const owned = await sql<{ id: string }>(
+        "select id from tutor_threads where id = $1 and learner_id = $2",
+        [threadId, id],
+      );
+      if (!owned[0]) return badRequest("unknown thread");
+    } else {
       threadId = newId("thr");
       await sql("insert into tutor_threads (id, learner_id, mode) values ($1,$2,$3)", [threadId, id, mode]);
     }
-    const historyRows = await sql<{ role: "user" | "assistant"; content: string }>(
-      "select role, content from tutor_messages where thread_id = $1 order by created_at asc",
+    const messageCount = await sql<{ n: string | number }>(
+      "select count(*) as n from tutor_messages where thread_id = $1",
       [threadId],
     );
+    if (Number(messageCount[0]?.n ?? 0) >= 80) return badRequest("thread is full");
+    const historyRows = (
+      await sql<{ role: "user" | "assistant"; content: string }>(
+        "select role, content from tutor_messages where thread_id = $1 order by created_at desc limit 12",
+        [threadId],
+      )
+    ).reverse();
     await sql("insert into tutor_messages (id, thread_id, role, content, provider) values ($1,$2,'user',$3,'learner')", [
       newId("msg"),
       threadId,

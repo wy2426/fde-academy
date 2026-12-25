@@ -3,6 +3,7 @@ import { json, badRequest } from "@/lib/http";
 import { ensureLearner } from "@/lib/learner";
 import { sql } from "@/lib/db";
 import { newId } from "@/lib/ids";
+import { requireBound, requireJsonBound } from "@/lib/limits";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
     await ensureLearner(id, identity.name || "Learner");
     const body = (await request.json()) as { layer1?: Record<string, unknown>; failure?: { class: string; note: string } };
     if (body.layer1) {
+      requireJsonBound(body.layer1, 80000, "layer1");
       if (body.layer1.schema !== "fde-academy.layer1-eval.v1" || body.layer1.layer !== 1) {
         return badRequest("Layer 1 import requires schema fde-academy.layer1-eval.v1");
       }
@@ -62,6 +64,7 @@ export async function POST(request: Request) {
       ]);
     }
     if (body.failure) {
+      requireBound(body.failure.note, 2000, "failure note");
       if (!FAILURE_CLASSES[body.failure.class as keyof typeof FAILURE_CLASSES]) return badRequest("failure class must be A-F");
       await sql(
         "insert into analytics_events (id, learner_id, event_type, payload_json, simulated) values ($1,$2,'failure_classified',$3,false)",

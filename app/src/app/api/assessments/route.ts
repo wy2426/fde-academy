@@ -43,10 +43,15 @@ export async function POST(request: Request) {
     if (!assessment) return badRequest("unknown assessment_id");
     const mode = body.mode ?? "independent";
     if (!assessment.modes.includes(mode)) return badRequest("mode not allowed for this assessment");
+    if (body.assistance && JSON.stringify(body.assistance).length > 2000) return badRequest("assistance is too large");
     if (mode === "independent" && body.assistance && (body.assistance as { used_ai?: boolean }).used_ai) {
       return badRequest("Independent Understanding Assessment cannot record AI assistance as allowed.");
     }
     const answers = body.answers ?? {};
+    if (Object.keys(answers).length > 20) return badRequest("too many answers");
+    for (const value of Object.values(answers)) {
+      if (String(value).length > 8000) return badRequest("answer is too long");
+    }
     const text = Object.values(answers).join(" ").toLowerCase();
     const rubricHits = [
       text.includes("approv") || text.includes("safety") || text.includes("revers"),

@@ -1,10 +1,28 @@
 import { sql } from "./db";
 import { loadFramework } from "./specs";
 import { newId } from "./ids";
+import { requireBound, requireJsonBound } from "./limits";
+
+export class CapacityError extends Error {
+  constructor() {
+    super("capacity");
+    this.name = "CapacityError";
+  }
+}
+
+async function learnerCount(text: string, params: unknown[] = []): Promise<number> {
+  const rows = await sql<{ n: string | number }>(text, params);
+  return Number(rows[0]?.n ?? 0);
+}
 
 export async function ensureLearner(learnerId: string, displayName: string): Promise<void> {
   const existing = await sql<{ id: string }>("select id from learners where id = $1", [learnerId]);
   if (existing.length === 0) {
+    const recent = await learnerCount(
+      "select count(*) as n from learners where created_at > NOW() - interval '1 hour'",
+    );
+    const total = await learnerCount("select count(*) as n from learners");
+    if (recent >= 80 || total >= 2000) throw new CapacityError();
     await sql("insert into learners (id, display_name) values ($1, $2)", [learnerId, displayName]);
     const framework = await loadFramework();
     for (const comp of framework.competencies) {
@@ -71,6 +89,12 @@ export async function addEvidence(input: {
   verificationStatus: string;
   payload: unknown;
 }): Promise<string> {
+  requireBound(input.title, 200, "title");
+  requireBound(input.provenance, 400, "provenance");
+  requireBound(input.version ?? "1", 40, "version");
+  requireJsonBound(input.payload, 20000, "payload");
+  const evidenceRows = await learnerCount("select count(*) as n from evidence where learner_id = $1", [input.learnerId]);
+  if (evidenceRows >= 300) throw new CapacityError();
   const id = newId("ev");
   await sql(
     `insert into evidence (id, learner_id, kind, title, provenance, version, verification_status, payload_json)

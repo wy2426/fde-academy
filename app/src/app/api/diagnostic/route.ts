@@ -51,6 +51,7 @@ export async function POST(request: Request) {
     const itemScores = [];
     for (const item of DIAGNOSTIC_ITEMS) {
       const response = String(body.answers[item.id] ?? "");
+      if (response.length > 2000) return badRequest("answer is too long");
       const scored = scoreItem(item, response);
       itemScores.push({
         item_id: item.id,

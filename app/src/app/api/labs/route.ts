@@ -4,6 +4,7 @@ import { addEvidence, ensureLearner, logEvent, setCompetencyLevel } from "@/lib/
 import { loadCurriculum, IMPLEMENTED_LABS } from "@/lib/specs";
 import { sql } from "@/lib/db";
 import { newId } from "@/lib/ids";
+import { requireJsonBound } from "@/lib/limits";
 
 export const dynamic = "force-dynamic";
 
@@ -62,6 +63,7 @@ export async function POST(request: Request) {
     await ensureLearner(id, identity.name || "Learner");
     const body = (await request.json()) as { report?: Record<string, unknown> };
     const report = body.report;
+    requireJsonBound(report ?? {}, 80000, "report");
     if (!report || report.schema !== "fde-academy.lab-report.v1") {
       return badRequest("Import a JSON report with schema fde-academy.lab-report.v1 from a local lab script.");
     }
