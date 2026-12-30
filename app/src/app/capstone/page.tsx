@@ -4,7 +4,7 @@ import Link from "next/link";
 import { api } from "@/lib/client";
 import { CAPSTONE_STAGES, parseCapstoneReport, type CapstoneReport } from "@/lib/capstone-report";
 type RecordRow = { id: string; title: string; verification_status: string; created_at: string };
-const source = "https://github.com/wy2426/fde-academy/tree/capstone/enterprise-deployment-v0-1/capstone/enterprise-deployment";
+const source = "https://github.com/wy2426/fde-academy/tree/main/capstone/enterprise-deployment";
 export default function CapstonePage() {
   const [records,setRecords]=useState<RecordRow[]>([]);
   const [raw,setRaw]=useState("");
@@ -36,7 +36,7 @@ export default function CapstonePage() {
       <p><a href={source} target="_blank" rel="noreferrer">Open executable source and learner guide</a>{" · "}<Link href="/simulator">Customer discovery simulator</Link>{" · "}<Link href="/path">Learning pathway</Link></p>
     </div>
     <div className="grid cols-2">{CAPSTONE_STAGES.map((stage,index)=><div className="card" key={stage.title}><p className="muted">0{index+1} / {stage.tracks}</p><h3>{stage.title}</h3><p>{stage.output}</p></div>)}</div>
-    <div className="card"><h3>Run the local practice environment</h3><p>Clone the source branch. Python 3.10+ only. In the capstone directory:</p>
+    <div className="card"><h3>Run the local practice environment</h3><p>Clone the main branch. Python 3.10+ only. In the capstone directory:</p>
       <pre style={{whiteSpace:"pre-wrap"}}>python3 service.py --mode starter --form practice --db practice.sqlite</pre>
       <p>Open <code>http://127.0.0.1:8765</code> in your browser. In a second terminal, edit the learner policy and run:</p>
       <pre style={{whiteSpace:"pre-wrap"}}>python3 test_capstone.py --mode starter --form practice --report learner-practice.json</pre>
@@ -55,6 +55,6 @@ export default function CapstonePage() {
       {!loaded?<p>Evidence unavailable. Check your browser session. <button className="btn secondary" onClick={()=>void load()}>Retry</button></p>:records.length===0?<p>No reports imported yet.</p>:<ul>{records.map(r=><li key={r.id}>{r.title} — {r.verification_status} · {r.created_at}</li>)}</ul>}
       <p><Link href="/evidence">Evidence Vault</Link>{" · "}<Link href="/analytics">Learning Analytics</Link></p>
     </div>
-    <div className="card"><h3>Facilitator pilot</h3><p>Use the local pilot dashboard and independent reviewer rubric. Recruit 3–5 consenting engineers; collect pseudonymous, reviewed paired pre/post results and feedback. No participants or outcomes claimed yet.</p><a href={source+"/pilot.html"} target="_blank" rel="noreferrer">Pilot dashboard source</a></div>
+    <div className="card"><h3>Facilitator pilot</h3><p>Use the local pilot dashboard and independent reviewer rubric. Recruit 3–5 consenting engineers; collect pseudonymous, reviewed paired pre/post results and feedback. No participants or outcomes claimed yet.</p><a href="https://github.com/wy2426/fde-academy/blob/main/capstone/enterprise-deployment/pilot.html" target="_blank" rel="noreferrer">Pilot dashboard source</a></div>
   </div>;
 }
