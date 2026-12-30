@@ -28,7 +28,7 @@ export async function ensureLearner(learnerId: string, displayName: string): Pro
   const framework = await loadFramework();
   const existingCount = await learnerCount("select count(*) as n from competency_state where learner_id = $1", [learnerId]);
   if (existingCount < framework.competencies.length) {
-    const values = framework.competencies.map((_, index) => `($1,${index + 2},\'L0\',0)`).join(",");
+    const values = framework.competencies.map((_, index) => "($1,$" + (index + 2) + ",\'L0\',0)").join(",");
     if (values) await sql(`insert into competency_state (learner_id, competency_id, level, evidence_count) values ${values} on conflict (learner_id, competency_id) do nothing`, [learnerId, ...framework.competencies.map(comp => comp.id)]);
   }
 }
