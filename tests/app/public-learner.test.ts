@@ -29,28 +29,39 @@ test("tampered public learner cookies are rejected", async () => {
 });
 
 test("cookie header parser reads the learner cookie", () => {
-  assert.equal(cookieFromHeader("a=1; fde_learner=anon:abc.def; b=2"), "anon:abc.def");
+  assert.equal(cookieFromHeader("a=1; fde_learner_v2=anon:abc.def; b=2"), "anon:abc.def");
   assert.equal(cookieFromHeader("session=xyz"), undefined);
+  assert.equal(cookieFromHeader("fde_learner_v2=%"), undefined);
 });
 
-test("missing identity header falls back to the default Vicky Yang learner", async () => {
+test("public sessions are isolated and missing, forged or cross-site requests fail closed", async () => {
   process.env.CURSOR_APP_ID = "public-app-test";
-  const { requireLearner, withLearner, DEFAULT_LEARNER } = await import("../../app/src/lib/auth.ts");
-
-  const allowed = await requireLearner(new Request("http://localhost/api/bootstrap"));
-  assert.equal(allowed instanceof Response, false);
-  if (!(allowed instanceof Response)) {
-    assert.equal(allowed.kind, "default");
-    assert.equal(allowed.sub, DEFAULT_LEARNER.sub);
-    assert.equal(allowed.name, "Vicky Yang");
-  }
-
-  const response = await withLearner(new Request("http://localhost/api/bootstrap"), async (identity) => {
-    return Response.json({ id: identity.sub, name: identity.name });
-  });
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { id: DEFAULT_LEARNER.sub, name: "Vicky Yang" });
-  delete process.env.CURSOR_APP_ID;
+  try {
+    const { requireLearner, startLearnerSession, withLearner } = await import("../../app/src/lib/auth.ts");
+    const request = () => new Request("http://localhost/api/guest-session", { method: "POST" });
+    const a = await startLearnerSession(request());
+    const b = await startLearnerSession(request());
+    assert.equal(a.status, 200);
+    const cookieA = a.headers.get("set-cookie")!.split(";")[0];
+    const cookieB = b.headers.get("set-cookie")!.split(";")[0];
+    assert.notEqual(cookieA, cookieB);
+    assert.match(a.headers.get("set-cookie")!, /HttpOnly; SameSite=Strict/);
+    const ids = await Promise.all([cookieA, cookieB].map(async cookie => {
+      const result = await withLearner(new Request("http://localhost/api/bootstrap", { headers: { cookie } }), async identity => Response.json({ sub: identity.sub }));
+      assert.equal(result.status, 200);
+      return (await result.json()).sub;
+    }));
+    assert.notEqual(ids[0], ids[1]);
+    assert.ok(ids.every(id => /^anon:/.test(id)));
+    for (const cookie of ["", "fde_learner_v2=anon:00000000-0000-4000-8000-000000000000.forged", "fde_learner_v2=%"]) {
+      const denied = await requireLearner(new Request("http://localhost/api/bootstrap", { headers: { cookie } }));
+      assert.ok(denied instanceof Response);
+      assert.equal(denied.status, 401);
+    }
+    const denied = await requireLearner(new Request("http://localhost/api/capstone", { method: "POST", headers: { cookie: cookieA, "sec-fetch-site": "cross-site" } }));
+    assert.ok(denied instanceof Response);
+    assert.equal(denied.status, 401);
+  } finally { delete process.env.CURSOR_APP_ID; }
 });
 
 test.after(async () => {
