@@ -1,13 +1,13 @@
 import { sql } from "./db";
 
-const COOKIE_NAME = "fde_learner";
+const COOKIE_NAME = "fde_learner_v2";
 const LEARNER_ID = /^anon:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
-const SETTINGS_KEY = "learner_cookie_key";
+const MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
+const SETTINGS_KEY = "learner_cookie_key_v2";
 
 export { COOKIE_NAME, MAX_AGE_SECONDS };
 
-const keyCache = globalThis as unknown as { fdeLearnerCookieKey?: string };
+const keyCache = globalThis as unknown as { fdeLearnerCookieKeyV2?: string };
 
 function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = "";
@@ -38,15 +38,14 @@ async function loadOrCreateDbKey(): Promise<string> {
     created,
   ]);
   const stored = await sql<{ value: string }>("select value from app_settings where key = $1", [SETTINGS_KEY]);
-  return stored[0]?.value || created;
+  if (!stored[0]?.value || stored[0].value.length < 32) throw new Error("Learner signing key unavailable");
+  return stored[0].value;
 }
 
 async function cookieSecret(): Promise<string> {
-  if (keyCache.fdeLearnerCookieKey) return keyCache.fdeLearnerCookieKey;
-  const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
-  const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
-  const key = published && databaseUrl === "" ? randomKey() : await loadOrCreateDbKey();
-  keyCache.fdeLearnerCookieKey = key;
+  if (keyCache.fdeLearnerCookieKeyV2) return keyCache.fdeLearnerCookieKeyV2;
+  const key = await loadOrCreateDbKey();
+  keyCache.fdeLearnerCookieKeyV2 = key;
   return key;
 }
 
@@ -63,17 +62,20 @@ async function hmac(value: string): Promise<string> {
 }
 
 export async function signLearnerCookie(learnerId: string): Promise<string> {
-  return `${learnerId}.${await hmac(learnerId)}`;
+  const expires = Math.floor(Date.now() / 1000) + MAX_AGE_SECONDS;
+  const payload = `${learnerId}.${expires}`;
+  return `${payload}.${await hmac(payload)}`;
 }
 
 export async function readLearnerCookie(value: string | undefined): Promise<string | null> {
   if (!value) return null;
   const split = value.lastIndexOf(".");
   if (split <= 0) return null;
-  const learnerId = value.slice(0, split);
+  const payload = value.slice(0, split);
+  const [learnerId, expiry, extra] = payload.split(".");
   const mac = value.slice(split + 1);
-  if (!LEARNER_ID.test(learnerId) || !mac) return null;
-  const expected = await hmac(learnerId);
+  if (!LEARNER_ID.test(learnerId) || extra !== undefined || !/^\d{10}$/.test(expiry ?? "") || Number(expiry) <= Math.floor(Date.now()/1000) || !/^[A-Za-z0-9_-]{43}$/.test(mac)) return null;
+  const expected = await hmac(payload);
   return timingSafeEqual(mac, expected) ? learnerId : null;
 }
 
@@ -89,7 +91,7 @@ export function cookieFromHeader(header: string | null): string | undefined {
     const eq = trimmed.indexOf("=");
     if (eq <= 0) continue;
     if (trimmed.slice(0, eq) !== COOKIE_NAME) continue;
-    return decodeURIComponent(trimmed.slice(eq + 1));
+    try { return decodeURIComponent(trimmed.slice(eq + 1)); } catch { return undefined; }
   }
   return undefined;
 }
