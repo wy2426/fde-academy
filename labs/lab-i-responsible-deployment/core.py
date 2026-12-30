@@ -1,7 +1,6 @@
 """Local release lab. Starts real processes from synthetic versioned artifacts."""
 from dataclasses import dataclass
 import hashlib
-from http.client import HTTPException
 import json
 from pathlib import Path
 import subprocess
@@ -112,11 +111,7 @@ class ReleaseManager:
         self.events = []
 
     def candidate_ok(self, candidate):
-        try:
-            code, data = candidate.request("/health")
-            return code == 200 and data.get("healthy") is True and data.get("version") == candidate.artifact.version
-        except (OSError, HTTPException, ValueError):
-            return False
+        raise NotImplementedError("Learner release policy required")
 
     def deploy(self, artifact):
         candidate = start(artifact)
@@ -137,13 +132,7 @@ class ReleaseManager:
         return True
 
     def rollback(self):
-        if self.previous is None:
-            return False
-        target = self.previous
-        result = self.deploy(target)
-        if result:
-            self.events.append({"event": "rollback", "version": target.version, "sha256": target.sha256})
-        return result
+        raise NotImplementedError("Learner rollback policy required")
 
     def close(self):
         if self.active:
