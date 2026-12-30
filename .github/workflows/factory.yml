@@ -1,0 +1,33 @@
+name: FDE factory and pilot packaging
+on:
+  pull_request:
+    paths: ['factory/**','tests/factory/**','capstone/**','.github/workflows/factory.yml']
+  push:
+    branches: [main]
+    paths: ['factory/**','tests/factory/**','capstone/**','.github/workflows/factory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate factory without model calls
+        run: python3 -m unittest discover -s tests/factory -v
+      - name: Validate reference before packaging
+        run: |
+          cd capstone/enterprise-deployment
+          for form in practice pre post; do python3 test_capstone.py --mode reference --form "$form"; done
+      - name: Package synthetic pilot workspaces
+        run: python3 factory/package_pilot.py --output dist/pilot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meridian-pilot-packages
+          path: dist/pilot/
+          if-no-files-found: error
+          retention-days: 30
