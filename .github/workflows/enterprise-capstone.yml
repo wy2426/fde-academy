@@ -1,0 +1,59 @@
+name: Enterprise capstone verification
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'tests/app/**'
+      - 'capstone/**'
+      - '.github/workflows/enterprise-capstone.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capstone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify local contracts
+        shell: bash
+        run: |
+          cd capstone/enterprise-deployment
+          for form in practice pre post; do
+            python3 test_capstone.py --mode reference --form "$form"
+          done
+          if python3 test_capstone.py --mode starter --form practice; then
+            echo "Starter unexpectedly passed"; exit 1
+          fi
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node scripts/copy-specs.mjs
+      - run: npm test
+        env:
+          NODE_ENV: test
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - name: Smoke test production server
+        shell: bash
+        run: |
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3180 > /tmp/fde-next.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/fde-next.log' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3180/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node ../tests/app/capstone-http-smoke.mjs

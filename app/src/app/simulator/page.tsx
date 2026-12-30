@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { api } from "@/lib/client";
 
 type Sim = {
@@ -46,6 +47,7 @@ export default function SimulatorPage() {
   return (
     <div className="grid">
       <h2>Customer Deployment Simulator</h2>
+      <div className="card"><h3>Move from discovery to working software</h3><p>Apply the stakeholder requirements in the local executable Meridian environment.</p><Link href="/capstone">Open Enterprise Capstone →</Link></div>
       <p className="warn">{data.label}</p>
       <div className="grid cols-2">
         {data.stakeholders.map((s) => (

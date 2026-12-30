@@ -36,7 +36,7 @@ export default function LabsPage() {
         method: "POST",
         body: JSON.stringify({ report }),
       });
-      setMessage(result.success ? "Imported verified passing report." : "Imported report; tests did not all pass.");
+      setMessage(result.success ? "Imported a self-submitted passing report. Reviewer verification is required; no mastery awarded." : "Imported report; tests did not all pass.");
       await load();
     } catch (err) {
       setMessage(String(err));
@@ -48,7 +48,7 @@ export default function LabsPage() {
       <h2>Engineering Lab Workspace</h2>
       <p className="muted">
         This page does not execute code in the browser. Run the local scripts, then import the JSON test report produced
-        by those scripts.
+        by those scripts. A passing self-submitted report is not independent competency verification.
       </p>
       {tracks.map((track) => (
         <div className="card" key={track.id}>
@@ -90,7 +90,7 @@ export default function LabsPage() {
         </div>
       ))}
       <div className="card">
-        <h3>Import verified JSON test report</h3>
+        <h3>Import local JSON test report (unverified)</h3>
         <textarea rows={10} value={reportText} onChange={(e) => setReportText(e.target.value)} />
         <button className="btn" onClick={() => void importReport()}>
           Import report

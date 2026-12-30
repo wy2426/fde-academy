@@ -39,7 +39,7 @@ export async function GET(request: Request) {
       disclaimer:
         "FDE Academy is an independent educational project inspired by public OpenAI job descriptions. It is not an official OpenAI onboarding program, internal curriculum, partnership, or certification.",
       viewer: {
-        name: identity.name || "Vicky Yang",
+        name: identity.name || "Learner",
         simulated_local_viewer: identity.simulated,
       },
       learner,

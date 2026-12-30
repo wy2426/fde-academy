@@ -11,6 +11,7 @@ const NAV = [
   { href: "/labs", label: "Engineering Labs" },
   { href: "/tutor", label: "AI Technical Tutor" },
   { href: "/simulator", label: "Deployment Simulator" },
+  { href: "/capstone", label: "Enterprise Capstone" },
   { href: "/assessments", label: "Assessment Center" },
   { href: "/analytics", label: "Learning Analytics" },
   { href: "/evidence", label: "Evidence Vault" },

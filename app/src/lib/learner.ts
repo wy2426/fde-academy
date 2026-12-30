@@ -23,14 +23,13 @@ export async function ensureLearner(learnerId: string, displayName: string): Pro
     );
     const total = await learnerCount("select count(*) as n from learners");
     if (recent >= 80 || total >= 2000) throw new CapacityError();
-    await sql("insert into learners (id, display_name) values ($1, $2)", [learnerId, displayName]);
-    const framework = await loadFramework();
-    for (const comp of framework.competencies) {
-      await sql(
-        "insert into competency_state (learner_id, competency_id, level, evidence_count) values ($1, $2, 'L0', 0)",
-        [learnerId, comp.id],
-      );
-    }
+    await sql("insert into learners (id, display_name) values ($1, $2) on conflict (id) do nothing", [learnerId, displayName]);
+  }
+  const framework = await loadFramework();
+  const existingCount = await learnerCount("select count(*) as n from competency_state where learner_id = $1", [learnerId]);
+  if (existingCount < framework.competencies.length) {
+    const values = framework.competencies.map((_, index) => "($1,$" + (index + 2) + ",\'L0\',0)").join(",");
+    if (values) await sql(`insert into competency_state (learner_id, competency_id, level, evidence_count) values ${values} on conflict (learner_id, competency_id) do nothing`, [learnerId, ...framework.competencies.map(comp => comp.id)]);
   }
 }
 
