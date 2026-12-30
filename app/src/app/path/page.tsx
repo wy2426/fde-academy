@@ -84,6 +84,7 @@ export default function LearningPathPage() {
   return (
     <div className="grid">
       <h2>Learning Path</h2>
+      <div className="card"><h3>Apply your learning to one customer mission</h3><p>Practice the mapped skills in a synthetic enterprise environment. The executable vertical slice covers selected tasks, not all nine complete lab curricula.</p><a href="/capstone">Enterprise Deployment Capstone →</a></div>
       <p className="muted">{note}</p>
       <p>{estimate}</p>
       <div className="card">
