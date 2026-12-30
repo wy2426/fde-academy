@@ -46,6 +46,7 @@ export default function SimulatorPage() {
   return (
     <div className="grid">
       <h2>Customer Deployment Simulator</h2>
+      <div className="card"><h3>Move from discovery to working software</h3><p>Apply the stakeholder requirements in the local executable Meridian environment.</p><a href="/capstone">Open Enterprise Capstone →</a></div>
       <p className="warn">{data.label}</p>
       <div className="grid cols-2">
         {data.stakeholders.map((s) => (
