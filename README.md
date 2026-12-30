@@ -12,7 +12,7 @@ Independent educational project for **Vicky Yang (Wenjun Yang)**. Inspired by pu
 - Project-owned eval harness in `evals/` (does not call the shut-down OpenAI Evals API)
 - Facilitator and learner materials for the implemented tracks
 
-Lab tracks B, D, E, F, H, and I are marked **planned**.
+Lab tracks B, D, E, F, H, and I are marked **planned** as full tracks. The executable Meridian Capstone is a scoped cross-track vertical slice, accessible from `/capstone`. See `capstone/enterprise-deployment/README.md` and `PILOT_RUNBOOK.md` there. Imported contract reports are self-submitted software evidence, not verified learner performance. Guest browser sessions are isolated and do not access the legacy default learner; see SECURITY.md.
 
 ## Quick start
 
