@@ -1,0 +1,4 @@
+__pycache__/
+*.sqlite
+learner-*.json
+fde-pilot-evidence.json
