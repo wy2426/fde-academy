@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "lab-i-versioned-deployment",
+  "goal": "Build the missing LAB-I: actual versioned local software release, health gate, incident recovery, rollback to a prior executable artifact and operational handoff, using only synthetic fixtures.",
+  "allowed_paths": [
+    "labs/lab-i-responsible-deployment/",
+    "tests/labs/test_lab_i_deployment.py"
+  ],
+  "protected_requirements": [
+    "Never alter existing capstone, auth, public session isolation, grading rules, CI gates or reference assessments.",
+    "Do not expose secrets, real employer data, or external deployment credentials.",
+    "The new lab must clearly distinguish an actual local process deployment from cloud deployment and include a deliberately failing starter, verified reference, setup/reset, learner guide and rubric.",
+    "Do not claim real learner outcomes."
+  ],
+  "acceptance": [
+    "Reference smoke test starts actual version A and B processes and confirms version-specific health responses.",
+    "Failed candidate must leave or restore the previous healthy release; rollback uses prior artifact, not just a label.",
+    "Learner starter demonstrates meaningful failure and the tests cannot silently skip.",
+    "Clean reset, reproducible instructions, offline Python 3.10+; no paid API."
+  ],
+  "verification": [
+    [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/labs",
+      "-p",
+      "test_lab_i_deployment.py",
+      "-v"
+    ]
+  ]
+}
