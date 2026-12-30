@@ -1,6 +1,6 @@
 import { withLearner, learnerId } from "@/lib/auth";
 import { json, badRequest } from "@/lib/http";
-import { addEvidence, ensureLearner, logEvent, setCompetencyLevel } from "@/lib/learner";
+import { addEvidence, ensureLearner, logEvent } from "@/lib/learner";
 import { loadCurriculum, IMPLEMENTED_LABS } from "@/lib/specs";
 import { sql } from "@/lib/db";
 import { newId } from "@/lib/ids";
@@ -52,7 +52,7 @@ export async function GET(request: Request) {
         workspace: LAB_META[track.id] ?? null,
       })),
       reports,
-      note: "The browser does not execute lab code. Run the local scripts and import the JSON test report.",
+      note: "The browser does not execute lab code. Run the local scripts and import the JSON test report. Imported reports are self-submitted and cannot establish independent mastery without reviewer verification.",
     });
   });
 }
@@ -69,7 +69,8 @@ export async function POST(request: Request) {
     }
     const labId = String(report.lab_id ?? "");
     if (!IMPLEMENTED_LABS.has(labId)) return badRequest("Unknown or unimplemented lab_id");
-    const success = Boolean(report.success);
+    if (typeof report.success !== "boolean") return badRequest("report.success must be boolean");
+    const success = report.success;
     const reportId = newId("lab");
     await sql(
       "insert into lab_reports (id, learner_id, lab_id, report_json, success) values ($1,$2,$3,$4,$5)",
@@ -80,15 +81,10 @@ export async function POST(request: Request) {
       kind: "lab_test_report",
       title: `${labId} imported test report`,
       provenance: String(report.source ?? "local lab verification script"),
-      verificationStatus: success ? "verified" : "failed",
+      verificationStatus: success ? "unverified" : "failed",
       payload: report,
     });
-    if (success) {
-      for (const comp of LAB_META[labId].competencies) {
-        await setCompetencyLevel(id, comp, "L3", 1);
-      }
-    }
     await logEvent(id, "lab_report_imported", { labId, success });
-    return json({ imported: true, report_id: reportId, success });
+    return json({ imported: true, report_id: reportId, success, verification_status: success ? "unverified" : "failed", mastery_awarded: false });
   });
 }
