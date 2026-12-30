@@ -41,3 +41,7 @@ The tutor runs in clearly labeled **Offline / Deterministic Simulated Tutor** mo
 4. Run labs locally and import JSON test reports.
 
 See `reports/VERIFICATION_REPORT.md` for executed verification and first-session instructions.
+
+## Development automation
+
+The bounded agentic development harness lives in [`factory/`](factory/README.md). Run `python3 factory/run.py --task lab-i` to inspect the first mission without model calls. Live coding-agent execution requires an authenticated Codex CLI, an isolated development environment, and explicit `--execute` opt-in. The factory workflow produces role-separated synthetic pilot ZIP packages after reference verification; inspect the Actions artifact named `meridian-pilot-packages`.
