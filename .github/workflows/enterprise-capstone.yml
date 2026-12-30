@@ -45,3 +45,15 @@ jobs:
         env:
           NODE_ENV: test
       - run: npx tsc --noEmit
+      - run: npm run build
+      - name: Smoke test production server
+        shell: bash
+        run: |
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3180 > /tmp/fde-next.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/fde-next.log' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3180/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node ../tests/app/capstone-http-smoke.mjs
