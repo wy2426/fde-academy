@@ -1,0 +1,33 @@
+PASS: initialize negotiates version and tools capability
+PASS: five declared schemas with required fields
+PASS: nonexistent RPC method rejected
+PASS: unknown tool rejected
+PASS: pre-init request rejected
+PASS: initialized without initialize cannot bypass lifecycle — protocol state test
+PASS: teacher sees only own classroom
+PASS: authorized read exact excerpt/rubric
+PASS: teacher denied valid submission in different class
+PASS: teacher denied assignment list in different class
+PASS: opposite teacher denied valid science class
+PASS: reader scope denies staging
+PASS: caller-supplied actor cannot elevate reader
+PASS: unrecognized private-data tool unavailable
+PASS: known injection withheld
+PASS: flagged source cannot generate automated feedback
+PASS: instruction-like draft not staged
+PASS: stage creates no released item
+PASS: commit before approval denied
+PASS: review is not MCP-exposed
+PASS: wrong actor CLI approval denied
+PASS: wrong digest approval denied
+PASS: explicit decline leaves commit blocked
+PASS: explicit permanent denial persists and future approval blocked
+PASS: exact digest CLI test approval accepted
+PASS: wrong actor commit denied
+PASS: reader commit denied
+PASS: valid local release exactly one, zero external writes
+PASS: replay rejected, exactly-once release
+PASS: post-approval payload tampering denied
+PASS: expired approval denied (test-clock state injection)
+PASS: held-out exact context quality 100% for both methods — {'task': 'Retrieve title, rubric and excerpt for a known assignment and submission', 'baseline': 'two local tool calls: list_assignments then get_submission_context', 'optimized': 'one local tool call: get_submission_context', 'exact_expected_outputs': [600, 600], 'baseline_ms': {'n': 600, 'p50': 0.3421285, 'p95': 2.491504}, 'combined_ms': {'n': 600, 'p50': 0.13429449999999998, 'p95': 1.761603}, 'reduction_pct_p50': 60.7473507760973, 'reduction_pct_p95': 29.295598160789627, 'warmup_pairs': 20, 'measured_pairs': 600, 'transport': 'local stdio', 'limitations': 'microbenchmark; no real learner data, external API, model inference or network latency'}
+SUMMARY {"pass": 32, "total": 32, "failed": [], "benchmark": {"task": "Retrieve title, rubric and excerpt for a known assignment and submission", "baseline": "two local tool calls: list_assignments then get_submission_context", "optimized": "one local tool call: get_submission_context", "exact_expected_outputs": [600, 600], "baseline_ms": {"n": 600, "p50": 0.3421285, "p95": 2.491504}, "combined_ms": {"n": 600, "p50": 0.13429449999999998, "p95": 1.761603}, "reduction_pct_p50": 60.7473507760973, "reduction_pct_p95": 29.295598160789627, "warmup_pairs": 20, "measured_pairs": 600, "transport": "local stdio", "limitations": "microbenchmark; no real learner data, external API, model inference or network latency"}, "sha256": "c312a8f651214d372c791153546f5d2484c54d9ff22ec239544d611c281273ca"}

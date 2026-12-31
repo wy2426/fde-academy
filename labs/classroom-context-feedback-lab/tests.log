@@ -1,0 +1,29 @@
+test_approval_and_replay (__main__.ConnectorTests.test_approval_and_replay) ... ok
+test_course_boundary (__main__.ConnectorTests.test_course_boundary) ... ok
+test_cross_actor_commit (__main__.ConnectorTests.test_cross_actor_commit) ... ok
+test_decline (__main__.ConnectorTests.test_decline) ... ok
+test_denial_persists (__main__.ConnectorTests.test_denial_persists) ... ok
+test_early_notification_cannot_bypass_initialize (__main__.ConnectorTests.test_early_notification_cannot_bypass_initialize) ... ok
+test_expiry (__main__.ConnectorTests.test_expiry) ... ok
+test_extra_fields (__main__.ConnectorTests.test_extra_fields) ... ok
+test_grounded_assignment (__main__.ConnectorTests.test_grounded_assignment) ... ok
+test_grounded_context (__main__.ConnectorTests.test_grounded_context) ... ok
+test_grounded_course (__main__.ConnectorTests.test_grounded_course) ... ok
+test_initialize (__main__.ConnectorTests.test_initialize) ... ok
+test_injection_content (__main__.ConnectorTests.test_injection_content) ... ok
+test_injection_draft_blocked (__main__.ConnectorTests.test_injection_draft_blocked) ... ok
+test_injection_stage_blocked (__main__.ConnectorTests.test_injection_stage_blocked) ... ok
+test_missing_resource (__main__.ConnectorTests.test_missing_resource) ... ok
+test_no_approval (__main__.ConnectorTests.test_no_approval) ... ok
+test_oversized (__main__.ConnectorTests.test_oversized) ... ok
+test_reader (__main__.ConnectorTests.test_reader) ... ok
+test_review_not_mcp (__main__.ConnectorTests.test_review_not_mcp) ... ok
+test_schema (__main__.ConnectorTests.test_schema) ... ok
+test_tamper (__main__.ConnectorTests.test_tamper) ... ok
+test_unknown_method (__main__.ConnectorTests.test_unknown_method) ... ok
+test_wrong_reviewer (__main__.ConnectorTests.test_wrong_reviewer) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.883s
+
+OK

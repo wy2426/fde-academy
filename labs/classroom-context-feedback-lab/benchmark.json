@@ -1,0 +1,20 @@
+{
+  "fixture": "synthetic-only",
+  "cases_per_round": 6,
+  "rounds": 50,
+  "total_calls": 300,
+  "checks_passed": 300,
+  "quality_rate": 1.0,
+  "p50_ms": 0.1324,
+  "p95_ms": 0.6838,
+  "max_ms": 5.9328,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "timing": "elapsed client write/flush + server dispatch + stdout response parse, warmed single subprocess; excludes initialization, model/network and human review time",
+  "thresholds": {
+    "quality_rate": 1.0,
+    "local_p95_ms": 50
+  },
+  "baseline": "No independently measured comparable baseline; reduction not claimed.",
+  "thresholds_met": true
+}

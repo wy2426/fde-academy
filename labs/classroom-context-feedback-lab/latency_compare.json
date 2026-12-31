@@ -1,0 +1,23 @@
+{
+  "pairs": 600,
+  "output_matches": 600,
+  "order": "seeded randomized paired runs after 20 warmup pairs",
+  "task": "Return title, rubric, submission excerpt for known, authorized assignment ID; source output exact equality checked.",
+  "sequential": "list_assignments then get_submission_context (2 stdio round trips)",
+  "bundled": "get_submission_context (1 stdio round trip, already returns required fields)",
+  "latency": {
+    "sequential": {
+      "p50_ms": 0.33714900000000003,
+      "p95_ms": 1.51618
+    },
+    "bundled": {
+      "p50_ms": 0.1497135,
+      "p95_ms": 1.060721
+    }
+  },
+  "p50_reduction_pct": 55.59426247742096,
+  "p95_reduction_pct": 30.03990291390205,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "limits": "Synthetic local warmed subprocess only; no LLM, network, real teacher workflow or learner outcome measurement. Baseline intentionally redundant for known IDs, not observed prior product or manual workflow."
+}
